@@ -203,25 +203,25 @@ unsafe fn force_normal_hitstun_fallspeeds2(ctx: &mut skyline::hooks::InlineCtx) 
 
 #[skyline::hook(offset = offsets::system::engine::RESET_COMBO_COUNTER_CHECK_1, inline)]
 unsafe extern "C" fn reset_combo_counter_check_1(ctx: &mut skyline::hooks::InlineCtx) {
-    println!("[wubor::engine] reset combo counter check 1");
+    // println!("[wubor::engine] reset combo counter check 1");
     reset_combo_counter_check_inner(ctx, 22, 8);
 }
 
 #[skyline::hook(offset = offsets::system::engine::RESET_COMBO_COUNTER_CHECK_2, inline)]
 unsafe extern "C" fn reset_combo_counter_check_2(ctx: &mut skyline::hooks::InlineCtx) {
-    println!("[wubor::engine] reset combo counter check 2");
+    // println!("[wubor::engine] reset combo counter check 2");
     reset_combo_counter_check_inner(ctx, 22, 19);
 }
 
 #[skyline::hook(offset = offsets::system::engine::RESET_COMBO_COUNTER_CHECK_3, inline)]
 unsafe extern "C" fn reset_combo_counter_check_3(ctx: &mut skyline::hooks::InlineCtx) {
-    println!("[wubor::engine] reset combo counter check 3");
+    // println!("[wubor::engine] reset combo counter check 3");
     reset_combo_counter_check_inner(ctx, 20, 8);
 }
 
 #[skyline::hook(offset = offsets::system::engine::RESET_COMBO_COUNTER_CHECK_4, inline)]
 unsafe extern "C" fn reset_combo_counter_check_4(ctx: &mut skyline::hooks::InlineCtx) {
-    println!("[wubor::engine] reset combo counter check 4");
+    // println!("[wubor::engine] reset combo counter check 4");
     reset_combo_counter_check_inner(ctx, 20, 24);
 }
 
@@ -239,7 +239,7 @@ unsafe extern "C" fn reset_combo_counter_check_inner(
 
 #[skyline::hook(offset = offsets::system::engine::RESET_COMBO_COUNTER_HITSTUN_CHECK, inline)]
 unsafe extern "C" fn reset_combo_counter_hitstun_check(ctx: &mut skyline::hooks::InlineCtx) {
-    println!("[wubor::engine] reset combo counter hitstun check");
+    // println!("[wubor::engine] reset combo counter hitstun check");
     let fighter = ctx.registers[19].x() as *mut Fighter;
     let module_accessor = (*fighter).battle_object.module_accessor;
     let can_transition = check_combo_transitions(module_accessor);
@@ -252,7 +252,7 @@ unsafe extern "C" fn reset_combo_counter_hitstun_check(ctx: &mut skyline::hooks:
 
 #[skyline::hook(offset = offsets::system::engine::RESET_COMBO_COUNTER_HITSTUN_CHECK_2, inline)]
 unsafe extern "C" fn reset_combo_counter_hitstun_check_2(ctx: &mut skyline::hooks::InlineCtx) {
-    println!("[wubor::engine] reset combo counter hitstun check 2");
+    // println!("[wubor::engine] reset combo counter hitstun check 2");
     let old = ctx.registers[8].w();
     if old == 1 {
         let fighter = ctx.registers[19].x() as *mut Fighter;
@@ -306,7 +306,7 @@ unsafe extern "C" fn check_combo_transitions(module_accessor: *mut BattleObjectM
     ];
     for transition in transitions.iter() {
         if WorkModule::is_enable_transition_term(module_accessor, *transition) {
-            println!("[wubor::engine] Transition Term {:#x} is enabled.", *transition);
+            // println!("[wubor::engine] Transition Term {:#x} is enabled.", *transition);
             return true;
         }
     }

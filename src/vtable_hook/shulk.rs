@@ -206,6 +206,11 @@ unsafe extern "C" fn shulk_inc_arts_wheel_button_timer(ctx: &mut skyline::hooks:
 // }
 
 pub fn install() {
+    unsafe {
+        // nops the inc int for the art wheel hold timer so we can run our own logic instead
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::shulk::INC_ARTS_WHEEL_BUTTON_TIMER).nop();
+    }
+
     skyline::install_hooks!(
         shulk_check_valid_arts_statuses,
         shulk_check_can_activate_art_wheel,

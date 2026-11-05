@@ -220,7 +220,6 @@ pub mod fighter {
     }
 
     pub mod rockman {
-        pub static mut VTABLE_FUNC : usize = 0x107e970;
         pub static mut DO_LEAFSHIELD_THINGS_DISABLE : usize = 0x1083bec;
         pub static mut DO_LEAFSHIELD_THINGS_ENABLE : usize = 0x10838e0;
         /// Forces the original Leaf Shield handler to not run so we can run the custom one.

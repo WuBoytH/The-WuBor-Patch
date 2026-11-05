@@ -74,9 +74,6 @@ pub fn install() {
         let _ = skyline::patching::Patch::in_text(offsets::fighter::shulk::ART_WHEEL_ANIMATION_PATCH_1).nop();
         let _ = skyline::patching::Patch::in_text(offsets::fighter::shulk::ART_WHEEL_ANIMATION_PATCH_2).nop();
 
-        // nops the inc int for the art wheel hold timer so we can run our own logic instead
-        let _ = skyline::patching::Patch::in_text(offsets::fighter::shulk::INC_ARTS_WHEEL_BUTTON_TIMER).nop();
-
         // nops multiplying the params for art cooldown by 60
         let _ = skyline::patching::Patch::in_text(offsets::fighter::shulk::ART_COOLDOWN_MULTIPLY_PATCH_1).nop();
         let _ = skyline::patching::Patch::in_text(offsets::fighter::shulk::ART_COOLDOWN_MULTIPLY_PATCH_2).nop();

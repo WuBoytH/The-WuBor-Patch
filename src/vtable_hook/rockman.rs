@@ -83,6 +83,41 @@ unsafe extern "C" fn set_leafshield(module_accessor: *mut smash_rs::app::BattleO
 }
 
 pub fn install() {
+    unsafe {
+        // Forces the original Leaf Shield handler to not run so we can run the custom one.
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_HANDLER_SKIP_PATCH).data(0x1400001Eu32);
+        // Removes the check that forces the removal of Leaf Shield if you are not within certain statuses.
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_REMOVAL_CHECK_PATCH).data(0x14000007u32);
+
+        // Disable's the manual checks so it can use FighterSpecializer_Rockman::is_leafshield instead.
+        // Disable
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_1).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_2).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_3).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_4).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_5).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_6).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_7).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_8).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_9).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_10).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_11).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_DISABLE_CHECK_PATCH_12).nop();
+        // Enable
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_1).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_2).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_3).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_4).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_5).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_6).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_7).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_8).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_9).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_10).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_11).nop();
+        let _ = skyline::patching::Patch::in_text(offsets::fighter::rockman::LEAFSHIELD_ENABLE_CHECK_PATCH_12).nop();
+
+    }
     skyline::install_hooks!(
         rockman_do_leafshield_things_disable,
         rockman_do_leafshield_things_enable,

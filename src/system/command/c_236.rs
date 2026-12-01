@@ -1,6 +1,7 @@
 use super::*;
+use wubor_utils::offsets;
 
-#[skyline::hook(offset = 0x6bef70)]
+#[skyline::hook(offset = offsets::system::command::C_236)]
 unsafe extern "C" fn c_236(
     class: &mut CommandInputState,
     args: *const CommandInputFlags,

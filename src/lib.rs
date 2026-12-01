@@ -1,5 +1,4 @@
 #![feature(
-    proc_macro_hygiene,
     simd_ffi
 )]
 #![allow(

@@ -329,6 +329,158 @@ unsafe extern "C" fn check_combo_transitions(module_accessor: *mut BattleObjectM
     false
 }
 
+#[skyline::hook(offset = 0x6a7100)]
+unsafe extern "C" fn request_cutin_hook(
+    fighter_cut_in_manager: *mut u8,
+    module_accessor: *mut BattleObjectModuleAccessor,
+    object_kind_hash: u64,
+    request_kind: u32,
+    cut_in_data: *mut u8
+) -> u64 {
+    if request_kind == 4 {
+        *(cut_in_data).add(0x84) = 0;
+    }
+    original!()(fighter_cut_in_manager, module_accessor, object_kind_hash, request_kind, cut_in_data)
+}
+
+#[skyline::hook(offset = 0x6a6db0)]
+unsafe extern "C" fn finish_zoom_hitlag_handler(
+    module_accessor: *mut BattleObjectModuleAccessor,
+    request_kind: u32,
+    param_3: u64
+) {
+    if request_kind != 4 {
+        return;
+    }
+
+    let fpa2 = singletons::FighterParamAccessor2();
+    let fpa2_struct = *((fpa2 as *mut u8).add(0x50) as *mut *mut u8);
+    WorkModule::on_flag(module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_FINISH_CAMERA_TARGET);
+    let is_no_comp = MotionModule::is_no_comp(module_accessor);
+    let motion_kind_partial = MotionModule::motion_kind_partial(module_accessor, 1);
+    let frame_partial = MotionModule::frame_partial(module_accessor, 1);
+    let rate_partial = MotionModule::rate_partial(module_accessor, 1);
+    MotionModule::set_no_comp(module_accessor, true);
+    let motion_kind = MotionModule::motion_kind(module_accessor);
+    let frame = MotionModule::frame(module_accessor);
+    let rate = MotionModule::rate(module_accessor);
+    let is_loop_flag = MotionModule::is_loop_flag(module_accessor);
+    MotionModule::change_motion(
+        module_accessor,
+        Hash40::new_raw(motion_kind),
+        frame,
+        rate,
+        is_loop_flag,
+        0.0,
+        true,
+        true
+    );
+    if motion_kind_partial != hash40("invalid") && param_3 & 1 != 0 {
+        MotionModule::add_motion_partial(
+            module_accessor,
+            1,
+            Hash40::new_raw(motion_kind_partial),
+            frame_partial,
+            rate_partial,
+            false,
+            false,
+            0.0,
+            false,
+            true,
+            true
+        );
+    }
+    MotionModule::set_no_comp(module_accessor, is_no_comp);
+    let some_int = *(fpa2_struct as *mut i32).add(0x1144 / 0x4);
+    let status = StatusModule::status_kind(module_accessor);
+    let mut hit_stop = if [
+        0x47,
+        0x48,
+        0x49,
+        0x4A,
+        0x4B,
+    ].contains(&status) {
+        if WorkModule::is_flag(module_accessor, *FIGHTER_STATUS_DAMAGE_FLAG_ELEC) {
+            WorkModule::get_int(module_accessor, *FIGHTER_STATUS_DAMAGE_WORK_INT_HIT_STOP_FRAME)
+        }
+        else {
+            StopModule::get_hit_stop_real_frame(module_accessor) as i32
+        }
+    }
+    else if [
+        0xc8,
+        0x149,
+        0x14c
+    ].contains(&status) {
+        WorkModule::get_int(module_accessor, *FIGHTER_STATUS_DAMAGE_WORK_INT_HIT_STOP_FRAME)
+    }
+    else {
+        StopModule::get_hit_stop_real_frame(module_accessor) as i32
+    };
+    // println!("[wubor::finish_zoom] hit stop: {}", hit_stop);
+    let store = if [
+        0x47,
+        0x48,
+        0x49,
+        0x4A,
+        0x4B,
+        0x4C,
+        0x4D,
+        0x4E,
+        0x4F,
+    ].contains(&status) {
+        *FIGHTER_STATUS_DAMAGE_WORK_INT_HIT_STOP_FRAME
+    }
+    else {
+        *FIGHTER_INSTANCE_WORK_ID_INT_FINISH_CAMERA_HIT_STOP_FRAME
+    };
+    WorkModule::set_int(module_accessor, some_int, store);
+
+    // if param_3 & 1 != 0 {
+    //     return;
+    // }
+
+    if hit_stop > 0 {
+        let slow_mul = WorkModule::get_param_float(module_accessor, hash40("common"), hash40("finish_camera_slow_mul"));
+        let mul = slow_mul as i32;
+        if mul + 2 <= hit_stop {
+            let new_mul = if mul != 0 {
+                hit_stop / mul
+            }
+            else {
+                0
+            };
+            hit_stop = (new_mul * mul) + 2;
+        }
+        let obj = *(module_accessor as *mut *mut u8).add(0xf1b8 / 0x8);
+        *(obj.add(0x7e0) as *mut i32) = hit_stop;
+    }
+
+    let final_hitstop = if [
+        0x47,
+        0x48,
+        0x49,
+        0x4A,
+        0x4B,
+    ].contains(&status)
+    && WorkModule::is_flag(module_accessor, *FIGHTER_STATUS_DAMAGE_FLAG_ELEC) {
+        // println!("elec");
+        (hit_stop as f32 * 1.5) as i32
+    }
+    else {
+        some_int
+    };
+
+    StopModule::set_hit_stop_frame(module_accessor, final_hitstop, true);
+}
+
+#[skyline::hook(offset = 0x64446c, inline)]
+unsafe extern "C" fn allow_finish_zoom_in_training(ctx: &mut skyline::hooks::InlineCtx) {
+    if smashball::is_training_mode() {
+        ctx.registers[8].set_x(1);
+    }
+}
+
 pub fn install() {
     unsafe {
         // Stubs parry hitlag calculation
@@ -437,7 +589,11 @@ pub fn install() {
             reset_combo_counter_hitstun_check,
             reset_combo_counter_hitstun_check_2,
             set_combo_counter_red1,
-            set_combo_counter_red2
+            set_combo_counter_red2,
+
+            request_cutin_hook,
+            finish_zoom_hitlag_handler,
+            allow_finish_zoom_in_training
         );
     }
 }

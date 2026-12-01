@@ -11,7 +11,7 @@ unsafe extern "C" fn richter_on_death(vtable: u64, fighter: &mut Fighter){
     VarModule::off_flag(module_accessor, vars::fighter::instance::flag::DISABLE_SPECIAL_HI);
 }
 
-unsafe extern "C" fn richter_second_situation_callback(_vtable: u64, fighter: &mut Fighter, log: *const u64) {
+unsafe extern "C" fn richter_on_situation_change_2(_vtable: u64, fighter: &mut Fighter, log: *const u64) {
     if *(log as *const u8).add(0xC) != 2 {
         let module_accessor = fighter.battle_object.module_accessor;
         VarModule::off_flag(module_accessor, vars::fighter::instance::flag::DISABLE_SPECIAL_S);
@@ -36,8 +36,8 @@ pub fn install() {
     );
     replace_fighter_vtable(
         *FIGHTER_KIND_RICHTER,
-        FighterVtableSlot::SecondSituationCallback,
-        richter_second_situation_callback as *const () as _
+        FighterVtableSlot::OnSituationChange2,
+        richter_on_situation_change_2 as *const () as _
     );
     replace_fighter_vtable(
         *FIGHTER_KIND_RICHTER,

@@ -481,8 +481,41 @@ unsafe extern "C" fn allow_finish_zoom_in_training(ctx: &mut skyline::hooks::Inl
     }
 }
 
+// Lets throw release damage pass the "victim has no hitstop" bail in the death prediction,
+// so throws trigger the finish zoom on release like any other hit.
+// Vanilla only lets attacker category 3 (gimmick) through here. Throws can't be told apart by
+// attack region (command grabs use BODY etc.), so any damage dealt directly by a fighter passes.
+// w8 = attacker category (hit info + 0x48), already loaded.
+#[skyline::hook(offset = 0x6429dc, inline)]
+unsafe extern "C" fn finish_zoom_on_throw_release(ctx: &mut skyline::hooks::InlineCtx) {
+    if ctx.registers[8].w() & 0xff == *BATTLE_OBJECT_CATEGORY_FIGHTER as u32 {
+        ctx.registers[8].set_x(3);
+    }
+}
+
+#[skyline::from_offset(0x6420c0)]
+fn fighter_death_prediction(fighter: *mut Fighter, param_2: bool, is_thrown: bool, thrower_id: u32, hit_info: *const u8);
+
+// The damage handler only runs the death prediction for hits that deal damage. Throws that deal
+// their damage with a hitbox and then launch with a 0 damage ATTACK_ABS (Kazuya back throw,
+// Incineroar side special) never get one for the hit that actually launches, so run it here.
+// x22 = victim Fighter, x4 = hit info (+0x4 damage, +0x10 reaction, +0x48 attacker category).
+#[skyline::hook(offset = 0x633dc4, inline)]
+unsafe extern "C" fn finish_zoom_on_zero_damage_launch(ctx: &mut skyline::hooks::InlineCtx) {
+    let hit_info = ctx.registers[4].x() as *const u8;
+    if *(hit_info.add(0x4) as *const f32) <= 0.0
+    && *(hit_info.add(0x10) as *const f32) > 0.0
+    && *hit_info.add(0x48) as i32 == *BATTLE_OBJECT_CATEGORY_FIGHTER {
+        fighter_death_prediction(ctx.registers[22].x() as *mut Fighter, false, false, 0x50000000, hit_info);
+    }
+}
+
 pub fn install() {
     unsafe {
+        // Stubs the CHECK_FINISH_CAMERA driven death prediction (is_thrown = 1),
+        // throws now request the finish zoom from their release damage instead.
+        let _ = skyline::patching::Patch::in_text(0x6373a4).nop();
+
         // Stubs parry hitlag calculation
         let _ = skyline::patching::Patch::in_text(offsets::system::engine::SET_PARRY_HITLAG).nop();
 
@@ -593,7 +626,9 @@ pub fn install() {
 
             request_cutin_hook,
             finish_zoom_hitlag_handler,
-            allow_finish_zoom_in_training
+            allow_finish_zoom_in_training,
+            finish_zoom_on_throw_release,
+            finish_zoom_on_zero_damage_launch
         );
     }
 }

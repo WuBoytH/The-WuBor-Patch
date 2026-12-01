@@ -62,6 +62,9 @@ pub mod fighter {
             pub const GUARD_CANCEL_PASS_FRAME : i32 = 0x000C;
 
             pub const BURNOUT_EFF_FRAME: i32 = 0x000D;
+
+            pub const GUARD_BUTTON_ON_FRAME: i32 = 0x000E;
+            pub const GUARD_BUTTON_ON_FRAME_PREV: i32 = 0x000F;
         }
         pub mod float {
             pub const FLICK_DOWN : i32 = 0x0000;
@@ -459,6 +462,14 @@ pub mod ike {
             pub const SPECIAL_HI_ARMOR_DAMAGE : i32 = 0x1150;
         }
     }
+
+    pub mod generate {
+        pub static mut WAVE : i32 = 0;
+    }
+
+    pub mod weapon_id {
+        pub static mut WAVE : i32 = 0;
+    }
 }
 
 pub mod ike_sword {
@@ -468,6 +479,14 @@ pub mod ike_sword {
         }
 
         pub const BLADE_BEAM : i32 = 0x4;
+    }
+}
+
+pub mod ike_wave {
+    pub mod status {
+        pub mod flag {
+            pub const BLADE_BEAM_KINETIC_SHIFT : i32 = 0x1150;
+        }
     }
 }
 

@@ -5,8 +5,8 @@ unsafe extern "C" fn sub_ftstatusuniqprocessguardon_initstatus_common(fighter: &
     // Original
     ShieldModule::set_status(fighter.module_accessor, *FIGHTER_SHIELD_KIND_GUARD, ShieldStatus(*SHIELD_STATUS_NORMAL), 0);
     // Additions
-    let trigger = ControlModule::get_trigger_count(fighter.module_accessor, *CONTROL_PAD_BUTTON_GUARD as u8);
-    let trigger_prev = ControlModule::get_trigger_count_prev(fighter.module_accessor, *CONTROL_PAD_BUTTON_GUARD as u8);
+    // let trigger = ControlModule::get_trigger_count(fighter.module_accessor, *CONTROL_PAD_BUTTON_GUARD as u8);
+    // let trigger_prev = ControlModule::get_trigger_count_prev(fighter.module_accessor, *CONTROL_PAD_BUTTON_GUARD as u8);
     // println!(
     //     "guard trigger: {}, in threshold: {}",
     //     trigger,
@@ -17,21 +17,20 @@ unsafe extern "C" fn sub_ftstatusuniqprocessguardon_initstatus_common(fighter: &
     //     trigger_prev,
     //     trigger_prev > 20
     // );
+    let trigger = VarModule::get_int(fighter.module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME);
+    let trigger_prev = VarModule::get_int(fighter.module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME_PREV);
     if FighterUtil::is_valid_just_shield(fighter.module_accessor)
     && !VarModule::is_flag(fighter.module_accessor, vars::fighter::instance::flag::BURNOUT)
-    && trigger < 6 &&
-    (
-        trigger_prev > 20 ||
-        StatusModule::prev_status_kind(fighter.module_accessor, 0) == *FIGHTER_STATUS_KIND_GUARD_DAMAGE
-    ) {
+    && trigger < 6
+    && trigger_prev > 20 {
         let shield_just_frame = WorkModule::get_param_int(fighter.module_accessor, hash40("common"), hash40("shield_just_frame")) as f32;
         let just_shield_check_frame = WorkModule::get_param_float(fighter.module_accessor, hash40("just_shield_check_frame"), 0);
         let just_frame = (shield_just_frame * just_shield_check_frame + 0.5) as i32;
         WorkModule::set_int(fighter.module_accessor, just_frame, *FIGHTER_STATUS_GUARD_ON_WORK_INT_JUST_FRAME);
         ShieldModule::set_shield_type(fighter.module_accessor, ShieldType(*SHIELD_TYPE_JUST_SHIELD), *FIGHTER_SHIELD_KIND_GUARD, 0);
-        // if FighterUtil::is_valid_just_shield_reflector(fighter.module_accessor) {
+        if FighterUtil::is_valid_just_shield_reflector(fighter.module_accessor) {
             ReflectorModule::set_status(fighter.module_accessor, 0, ShieldStatus(*SHIELD_STATUS_NORMAL), *FIGHTER_REFLECTOR_GROUP_JUST_SHIELD);
-        // }
+        }
         fighter.FighterStatusGuard__set_just_shield_scale();
     }
     // Also Original, but moved down
@@ -103,9 +102,9 @@ unsafe extern "C" fn sub_guard_on_uniq(fighter: &mut L2CFighterCommon, param_1: 
                 *SHIELD_TYPE_UNDEFINED
             };
             ShieldModule::set_shield_type(fighter.module_accessor, ShieldType(guard_type), *FIGHTER_SHIELD_KIND_GUARD, 0);
-            // if FighterUtil::is_valid_just_shield_reflector(fighter.module_accessor) {
+            if FighterUtil::is_valid_just_shield_reflector(fighter.module_accessor) {
                 ReflectorModule::set_status(fighter.module_accessor, 0, ShieldStatus(*SHIELD_STATUS_NONE), *FIGHTER_REFLECTOR_GROUP_JUST_SHIELD);
-            // }
+            }
         }
         // if !WorkModule::is_flag(fighter.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_SHIELD_LOCK) {
         //     let shield_dec1 = WorkModule::get_param_float(fighter.module_accessor, hash40("common"), hash40("shield_dec1"));

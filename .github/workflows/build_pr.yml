@@ -11,7 +11,7 @@ jobs:
     container:
       image: wuboyth/skyline-plugin-builder:latest
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
       - name: Get Branch Name
         id: branch-name
         shell: bash
@@ -35,7 +35,7 @@ jobs:
         run: |
           cd scripts && python3 create_pr.py && cd ..
       - name: Upload Plugin Artifact (PR)
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: The_WuBor_Patch_PR
           path: build/

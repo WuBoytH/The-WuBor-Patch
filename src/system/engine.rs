@@ -121,8 +121,23 @@ unsafe extern "C" fn shield_recovery_burnout_check(fighter: *mut Fighter) {
 unsafe extern "C" fn fighter_global_per_frame(fighter: &mut Fighter) {
     original!()(fighter);
     let battle_object_slow = singletons::BattleObjectSlow() as *mut u8;
+    let module_accessor = fighter.battle_object.module_accessor;
     if *battle_object_slow.add(0x8) == 0 || *(battle_object_slow as *const u32) == 0 {
-        VarModule::countdown_int(fighter.battle_object.module_accessor, vars::fighter::instance::int::GUARD_CANCEL_PASS_FRAME, 0);
+        VarModule::countdown_int(module_accessor, vars::fighter::instance::int::GUARD_CANCEL_PASS_FRAME, 0);
+    }
+    if ControlModule::check_button_on(module_accessor, *CONTROL_PAD_BUTTON_GUARD)
+    || ControlModule::check_button_on(module_accessor, *CONTROL_PAD_BUTTON_GUARD_HOLD) {
+        let frame = VarModule::get_int(module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME);
+        VarModule::set_int(module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME, (frame + 1).min(0xFE));
+    }
+    else {
+        let frame = VarModule::get_int(module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME);
+        VarModule::set_int(module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME, 0);
+        if frame != 0 {
+            VarModule::set_int(module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME_PREV, 0);
+        }
+        let frame_prev = VarModule::get_int(module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME_PREV);
+        VarModule::set_int(module_accessor, vars::fighter::instance::int::GUARD_BUTTON_ON_FRAME_PREV, (frame_prev + 1).min(0xFE));
     }
 }
 

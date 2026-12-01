@@ -62,6 +62,9 @@ pub mod fighter {
             pub const GUARD_CANCEL_PASS_FRAME : i32 = 0x000C;
 
             pub const BURNOUT_EFF_FRAME: i32 = 0x000D;
+
+            pub const GUARD_BUTTON_ON_FRAME: i32 = 0x000E;
+            pub const GUARD_BUTTON_ON_FRAME_PREV: i32 = 0x000F;
         }
         pub mod float {
             pub const FLICK_DOWN : i32 = 0x0000;

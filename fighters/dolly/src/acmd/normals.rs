@@ -386,7 +386,7 @@ unsafe extern "C" fn expression_attacks3hi(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         macros::RUMBLE_HIT(agent, Hash40::new("rbkind_attackl"), 0);
     }
-    frame(agent.lua_state_agent, 2.0);
+    frame(agent.lua_state_agent, 22.0);
     if macros::is_excute(agent) {
         slope!(agent, MA_MSC_CMD_SLOPE_SLOPE_INTP, SLOPE_STATUS_LR, 5);
     }

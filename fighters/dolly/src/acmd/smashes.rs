@@ -6,7 +6,7 @@ unsafe extern "C" fn game_attacks4(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         macros::HIT_NODE(agent, Hash40::new("kneer"), *HIT_STATUS_XLU);
         macros::HIT_NODE(agent, Hash40::new("footr"), *HIT_STATUS_XLU);
-        macros::HIT_NODE(agent, Hash40::new("legr"), *HIT_STATUS_XLU);        
+        macros::HIT_NODE(agent, Hash40::new("legr"), *HIT_STATUS_XLU);
     }
     frame(agent.lua_state_agent, 6.0);
     macros::FT_MOTION_RATE(agent, 1.0);
@@ -24,7 +24,7 @@ unsafe extern "C" fn game_attacks4(agent: &mut L2CAgentBase) {
         AttackModule::clear_all(agent.module_accessor);
         macros::HIT_NODE(agent, Hash40::new("kneer"), *HIT_STATUS_NORMAL);
         macros::HIT_NODE(agent, Hash40::new("footr"), *HIT_STATUS_NORMAL);
-        macros::HIT_NODE(agent, Hash40::new("legr"), *HIT_STATUS_NORMAL);        
+        macros::HIT_NODE(agent, Hash40::new("legr"), *HIT_STATUS_NORMAL);
     }
     wait(agent.lua_state_agent, 10.0);
     if macros::is_excute(agent) {
@@ -65,8 +65,7 @@ unsafe extern "C" fn game_attackhi4(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         WorkModule::off_flag(agent.module_accessor, *FIGHTER_DOLLY_INSTANCE_WORK_ID_FLAG_FINAL_HIT_CANCEL);
     }
-    frame(agent.lua_state_agent, 13.0);
-        macros::FT_MOTION_RATE(agent, 1.1);
+    macros::FT_MOTION_RATE(agent, 1.1);
 }
 
 unsafe extern "C" fn game_attacklw4(agent: &mut L2CAgentBase) {
@@ -100,7 +99,7 @@ unsafe extern "C" fn game_attacklw4(agent: &mut L2CAgentBase) {
 pub fn install(agent: &mut Agent) {
     agent.acmd("game_attacks4", game_attacks4, Priority::Low);
 
-    agent.acmd("game_attackhi4", game_attackhi4, Priority::Low); 
+    agent.acmd("game_attackhi4", game_attackhi4, Priority::Low);
 
     agent.acmd("game_attacklw4", game_attacklw4, Priority::Low);
 }

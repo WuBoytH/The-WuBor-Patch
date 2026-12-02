@@ -17,7 +17,7 @@ unsafe extern "C" fn game_specialairsu(agent: &mut L2CAgentBase) {
         macros::ATTACK(agent, 0, 0, Hash40::new("kneer"), 6.0, 70, 40, 0, 80, 5.0, 6.0, 0.0, 3.0, Some(2.0), Some(0.0), Some(3.0), 1.4, 2.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_F, true, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_KICK);
         macros::ATTACK(agent, 1, 0, Hash40::new("kneer"), 6.0, 70, 40, 0, 80, 5.0, 6.0, 0.0, -3.0, Some(2.0), Some(0.0), Some(-3.0), 1.4, 2.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_F, true, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_KICK);
         AttackModule::set_add_reaction_frame(agent.module_accessor, 0, 1.0, false);
-        AttackModule::set_add_reaction_frame(agent.module_accessor, 1, 12.0, false);
+        AttackModule::set_add_reaction_frame(agent.module_accessor, 1, 1.0, false);
     }
     frame(agent.lua_state_agent, 15.0);
     if macros::is_excute(agent) {

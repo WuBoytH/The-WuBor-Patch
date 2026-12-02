@@ -218,7 +218,7 @@ You can now drop through platforms during Shield Release.
 While in Shield Stun, you can perform Guard Cancels.
 
 * While holding Shield, pressing Special any time during shield stun performs a Guard Cancel. The direction held will change the type of Guard Cancel performed. All Guard Cancels cost shield health to perform.
-  * Neutral: Guard Cancel Attack. Performs a quick attack to get the opponent off of you. Drains 20% shield health. The animations used for each character's Guard Cancel Attack are listed [here](https://docs.google.com/spreadsheets/d/1E0z5pAkLtwfIN13HhUNRyWtcm5PZuoCl0Gvz6Oa7IhA/edit?usp=sharing).
+  * Neutral: Guard Cancel Attack. Performs a quick attack to get the opponent off of you. Drains 20% shield health.
   * Side: Guard Cancel Roll. This roll is completely intangible until 6 frames before its FAF. Drains 40% shield health.
   * Down: Guard Cancel Platform Drop. This is only accessible on platforms. This will perform an inactionable platform drop with 20 frames of intangibility. Drains 40% shield health.
   * Taunt: Guard Cancel Taunt. Immediately drains 100% of your shield health and puts you into Burnout. But hey, it’s pretty funny.

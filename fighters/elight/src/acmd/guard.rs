@@ -31,7 +31,6 @@ unsafe extern "C" fn game_guardcancelattack(agent: &mut L2CAgentBase) {
         HitModule::set_status_all(agent.module_accessor, HitStatus(*HIT_STATUS_NORMAL), 0);
         AttackModule::clear_all(agent.module_accessor);
     }
-    macros::FT_MOTION_RATE(agent, 0.5);
     frame(agent.lua_state_agent, 22.0);
     if macros::IS_EXIST_ARTICLE(agent, *FIGHTER_ELIGHT_GENERATE_ARTICLE_ESWORD) {
         if macros::is_excute(agent) {

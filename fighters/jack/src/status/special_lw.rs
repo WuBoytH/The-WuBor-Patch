@@ -2,9 +2,10 @@ use super::*;
 
 pub unsafe extern "C" fn jack_special_lw_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
     let rebel_gauge = WorkModule::get_float(fighter.module_accessor, 0x4D);
+    let cancel = VarModule::is_flag(fighter.module_accessor, vars::jack::instance::flag::SPECIAL_LW_CANCEL);
+    VarModule::off_flag(fighter.module_accessor, vars::jack::instance::flag::SPECIAL_LW_CANCEL);
     if rebel_gauge >= 20.0 // FIGHTER_JACK_INSTANCE_WORK_ID_FLOAT_REBEL_GAUGE
-    || VarModule::is_flag(fighter.module_accessor, vars::jack::instance::flag::SPECIAL_LW_CANCEL) {
-        VarModule::off_flag(fighter.module_accessor, vars::jack::instance::flag::SPECIAL_LW_CANCEL);
+    || cancel {
         WorkModule::on_flag(fighter.module_accessor, 0x200000E3); // FIGHTER_JACK_INSTANCE_WORK_ID_FLAG_DOYLE_SUMMON
         FighterSpecializer_Jack::check_doyle_summon_dispatch(fighter.module_accessor, true, false);
         StatusModule::set_status_kind_interrupt(fighter.module_accessor, *FIGHTER_JACK_STATUS_KIND_SUMMON);

@@ -120,7 +120,7 @@ unsafe extern "C" fn normal_fastshift(weapon: &mut L2CWeaponCommon) -> L2CValue 
                 "normal_air_w"
             }
             else {
-                "norma_air"
+                "normal_air"
             };
             (*GROUND_CORRECT_KIND_AIR, motion)
         }
@@ -129,7 +129,7 @@ unsafe extern "C" fn normal_fastshift(weapon: &mut L2CWeaponCommon) -> L2CValue 
                 "normal_w"
             }
             else {
-                "norma"
+                "normal"
             };
             (*GROUND_CORRECT_KIND_GROUND, motion)
         };
@@ -161,13 +161,15 @@ unsafe extern "C" fn normal_exec(weapon: &mut L2CWeaponCommon) -> L2CValue {
     }
 
     // usually has an air check
-    let angle = WorkModule::get_float(weapon.module_accessor, *WEAPON_DOLLY_WAVE_INSTANCE_WORK_ID_FLOAT_GROUND_ANGLE).to_radians();
+    // GROUND_ANGLE, angle_kill and the posture rotation are all in degrees.
+    let angle_deg = WorkModule::get_float(weapon.module_accessor, *WEAPON_DOLLY_WAVE_INSTANCE_WORK_ID_FLOAT_GROUND_ANGLE);
+    let angle = angle_deg.to_radians();
     let angle_kill = WorkModule::get_param_float(weapon.module_accessor, hash40("param_wave"), 0x1d5e336640);
-    if angle.abs() < angle_kill {
+    if angle_deg.abs() < angle_kill {
         let rot_x = PostureModule::rot_x(weapon.module_accessor, 0);
         let time_to_adjust_angle = WorkModule::get_param_float(weapon.module_accessor, hash40("param_wave"), hash40("time_to_adjust_angle"));
         let rot = PostureModule::rot(weapon.module_accessor, 0) as *mut Vector3f;
-        let sub = angle.abs() - rot_x;
+        let sub = angle_deg.abs() - rot_x;
         let add = sub / time_to_adjust_angle;
         let final_rot = (*rot).x + add;
         PostureModule::set_rot(weapon.module_accessor, &Vector3f::new(final_rot, (*rot).y, (*rot).z), 0);

@@ -96,7 +96,7 @@ unsafe extern "C" fn game_attacklw3(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         AttackModule::clear_all(agent.module_accessor);
     }
-    macros::FT_MOTION_RATE(agent, 1.1);
+    macros::FT_MOTION_RATE(agent, 0.9);
     frame(agent.lua_state_agent, 17.0);
     macros::FT_MOTION_RATE(agent, 1.0);
 }

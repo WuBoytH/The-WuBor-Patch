@@ -45,7 +45,7 @@ unsafe extern "C" fn kirby_taunt_movement(fighter: &mut L2CFighterCommon) {
 
 pub unsafe extern "C" fn kirby_boost_power_handler(fighter: &mut L2CFighterCommon) {
     if !WorkModule::is_flag(fighter.module_accessor, *FIGHTER_KIRBY_INSTANCE_WORK_ID_FLAG_COPY)
-    && WorkModule::get_int(fighter.module_accessor, *FIGHTER_KIRBY_INSTANCE_WORK_ID_INT_COPY_CHARA) != *FIGHTER_KIND_CAPTAIN {
+    || WorkModule::get_int(fighter.module_accessor, *FIGHTER_KIRBY_INSTANCE_WORK_ID_INT_COPY_CHARA) != *FIGHTER_KIND_CAPTAIN {
         return;
     }
 

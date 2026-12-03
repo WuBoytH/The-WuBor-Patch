@@ -108,8 +108,8 @@ unsafe extern "C" fn game_attackhi3(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 4.0);
     macros::FT_MOTION_RATE(agent, 1.0);
     if macros::is_excute(agent) {
-        macros::HIT_NODE(agent, Hash40::new("footr"), *HIT_STATUS_XLU);
-        macros::HIT_NODE(agent, Hash40::new("toer"), *HIT_STATUS_XLU);
+        // macros::HIT_NODE(agent, Hash40::new("footr"), *HIT_STATUS_XLU);
+        // macros::HIT_NODE(agent, Hash40::new("toer"), *HIT_STATUS_XLU);
         macros::ATTACK(agent, 0, 0, Hash40::new("footr"), 5.0, 100, 132, 0, 30, 4.8, 0.5, -1.0, 0.0, None, None, None, 1.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_POS, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_KICK);
         macros::ATTACK(agent, 1, 0, Hash40::new("footr"), 5.0, 98, 125, 0, 26, 4.0, 0.5, -6.0, 0.0, None, None, None, 1.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_POS, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_KICK);
     }
@@ -121,7 +121,7 @@ unsafe extern "C" fn game_attackhi3(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 11.0);
     if macros::is_excute(agent) {
         AttackModule::clear_all(agent.module_accessor);
-        macros::HIT_RESET_ALL(agent);
+        // macros::HIT_RESET_ALL(agent);
     }
 }
 

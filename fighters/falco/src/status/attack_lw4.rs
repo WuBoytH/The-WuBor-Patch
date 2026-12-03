@@ -1,7 +1,7 @@
 use super::*;
 
 unsafe extern "C" fn falco_attacks4start_end(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if fighter.global_table[STATUS_KIND].get_i32() != *FIGHTER_STATUS_KIND_ATTACK_HI4_HOLD {
+    if fighter.global_table[STATUS_KIND].get_i32() != *FIGHTER_STATUS_KIND_ATTACK_HI4 {
         VarModule::off_flag(fighter.module_accessor, vars::falco::instance::flag::KAA);
     }
     fighter.status_end_AttackLw4Start()

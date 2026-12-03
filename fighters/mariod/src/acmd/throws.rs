@@ -15,7 +15,7 @@ unsafe extern "C" fn game_throwb(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 23.0);
     macros::FT_MOTION_RATE(agent, 1.0);
     ThrowUtils::set_thrown_rate(agent.module_accessor, 1.0);
-    frame(agent.lua_state_agent, 29.0);
+    frame(agent.lua_state_agent, 27.0);
     if macros::is_excute(agent) {
         macros::CHECK_FINISH_CAMERA(agent, 11, 6);
         lua_bind::FighterCutInManager::set_throw_finish_zoom_rate(singletons::FighterCutInManager(), 1.5);

@@ -3,7 +3,7 @@ use super::*;
 unsafe extern "C" fn marth_special_hi_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
     let attack_type;
     let power_up;
-    if !VarModule::is_flag(fighter.module_accessor, vars::marth::instance::flag::IS_STANCE) {
+    if VarModule::is_flag(fighter.module_accessor, vars::marth::instance::flag::IS_STANCE) {
         attack_type = (*FIGHTER_LOG_MASK_FLAG_ATTACK_KIND_SPECIAL_LW
             | *FIGHTER_LOG_MASK_FLAG_ACTION_CATEGORY_ATTACK
             | *FIGHTER_LOG_MASK_FLAG_ACTION_TRIGGER_ON) as u64;

@@ -231,10 +231,6 @@ The multi-hit can hit again every 4 frames.
 * <ovhl>Aura Sphere is fired quickly and is no longer a chargeable projectile.</ovhl>
 * Matches Lucario’s Neutral Special, except that Aura Bomb is not available to Kirby.
 
-### Lucina
-
-* **Cancel Frame (release):** 40 > 56, matching Lucina’s Neutral Special.
-
 ### Pikachu
 
 * **Cancel Frame:** 61 > 46, matching Pikachu’s Neutral Special.

@@ -565,7 +565,7 @@ Dunk:
 * Terry is intangible on frames 1-4.
 * **Cancel Frame:** 25
 
-## Final Smash
+## Supers
 
 <buff>**Power Geyser (21416 A)**</buff>
 

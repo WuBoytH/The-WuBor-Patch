@@ -112,7 +112,7 @@ unsafe extern "C" fn game_specialhiloop(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 21.0);
     if macros::is_excute(agent) {
         AttackModule::clear_all(agent.module_accessor);
-        GroundModule::set_passable_check(agent.module_accessor, true);
+        GroundModule::set_passable_check(agent.module_accessor, false);
         notify_event_msc_cmd!(agent , Hash40::new_raw(0x2127e37c07), GROUND_CLIFF_CHECK_KIND_ALWAYS_BOTH_SIDES);
     }
     frame(agent.lua_state_agent, 41.0);

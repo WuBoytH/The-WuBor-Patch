@@ -623,6 +623,7 @@ unsafe extern "C" fn game_specialhicommand(agent: &mut L2CAgentBase) {
     }
     frame(agent.lua_state_agent, 9.0);
     if macros::is_excute(agent) {
+        HitModule::set_status_all(agent.module_accessor, HitStatus(*HIT_STATUS_XLU), 0);
         macros::HIT_NODE(agent, Hash40::new("kneer"), *HIT_STATUS_XLU);
         macros::HIT_NODE(agent, Hash40::new("kneel"), *HIT_STATUS_XLU);
         macros::HIT_NODE(agent, Hash40::new("legr"), *HIT_STATUS_XLU);

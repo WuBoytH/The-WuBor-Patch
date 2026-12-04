@@ -36,7 +36,7 @@ unsafe extern "C" fn game_attacks4(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         AttackModule::clear_all(agent.module_accessor);
     }
-    if WorkModule::is_flag(agent.module_accessor, *FIGHTER_DEMON_STATUS_ATTACK_S4_FLAG_HIT) {
+    if !WorkModule::is_flag(agent.module_accessor, *FIGHTER_DEMON_STATUS_ATTACK_S4_FLAG_HIT) {
         if macros::is_excute(agent) {
             macros::QUAKE(agent, *CAMERA_QUAKE_KIND_S);
         }

@@ -44,7 +44,7 @@ pub unsafe extern "C" fn koopa_on_frame5(_vtable: u64, fighter: &mut Fighter) {
             }
 
             let eff_handle = VarModule::get_int(module_accessor, vars::koopa::instance::int::FIREBALL_CHARGE_EFF_ID) as u32;
-            if !EffectModule::is_exist_effect(module_accessor, eff_handle) {
+            if EffectModule::is_exist_effect(module_accessor, eff_handle) {
                 let bone = if WorkModule::get_int(module_accessor, *FIGHTER_INSTANCE_WORK_ID_INT_KIND) == *FIGHTER_KIND_KIRBY {
                     Hash40::new("mouth1")
                 }
@@ -80,7 +80,7 @@ pub unsafe extern "C" fn koopa_on_frame5(_vtable: u64, fighter: &mut Fighter) {
         }
         else {
             let eff_handle = VarModule::get_int(module_accessor, vars::koopa::instance::int::FIREBALL_CHARGE_EFF_ID) as u32;
-            if !EffectModule::is_exist_effect(module_accessor, eff_handle) {
+            if EffectModule::is_exist_effect(module_accessor, eff_handle) {
                 EffectModule::kill(module_accessor, eff_handle, true, true);
                 VarModule::set_int(module_accessor, vars::koopa::instance::int::FIREBALL_CHARGE_EFF_ID, 0);
             }

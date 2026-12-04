@@ -16,7 +16,7 @@ unsafe extern "C" fn pikachu_dengekidama_regular_main(weapon: &mut L2CWeaponComm
         set_limit_speed,
         weapon,
         WEAPON_KINETIC_ENERGY_RESERVE_ID_NORMAL,
-        vl::dengekidama::FRAME_MAX,
+        -1.0,
         0.0
     );
     weapon.fastshift(L2CValue::Ptr(pikachu_dengekidama_regular_main_loop as *const () as _))

@@ -1,7 +1,6 @@
 [book]
 authors = ["WuBoytH"]
 language = "en"
-multilingual = false
 src = "src"
 title = "The WuBor Patch Complete Changelog"
 
@@ -9,7 +8,6 @@ title = "The WuBor Patch Complete Changelog"
 site-url = "/wubor-changelog/"
 default-theme = "ayu"
 preferred-dark-theme = "ayu"
-copy-fonts = true
 additional-css = ["style.css"]
 
 [output.html.fold]

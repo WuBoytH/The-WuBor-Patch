@@ -34,10 +34,10 @@ unsafe extern "C" fn game_attack1xend(agent: &mut L2CAgentBase) {
 }
 
 unsafe extern "C" fn game_attackdash(agent: &mut L2CAgentBase) {
-    frame(agent.lua_state_agent, 1.0);    
+    frame(agent.lua_state_agent, 1.0);
     macros::FT_MOTION_RATE(agent, 0.75);
     if macros::is_excute(agent) {
-        WorkModule::is_flag(agent.module_accessor, *FIGHTER_STATUS_WORK_ID_FLAG_RESERVE_ATTACK_DISABLE_MINI_JUMP_ATTACK);
+        WorkModule::on_flag(agent.module_accessor, *FIGHTER_STATUS_WORK_ID_FLAG_RESERVE_ATTACK_DISABLE_MINI_JUMP_ATTACK);
     }
     frame(agent.lua_state_agent, 2.0);
     if macros::is_excute(agent) {

@@ -141,7 +141,7 @@ unsafe extern "C" fn marth_speciallw_wait_pre(fighter: &mut L2CFighterCommon) ->
         false,
         false,
         0,
-        (*FIGHTER_STATUS_KIND_ITEM_ASSIST_HOIST | *FIGHTER_STATUS_ATTR_INTO_DOOR | *FIGHTER_STATUS_ATTR_ENABLE_ROCKETBELT_EJECT) as u32,
+        (*FIGHTER_STATUS_ATTR_INTO_DOOR | *FIGHTER_STATUS_ATTR_ENABLE_ROCKETBELT_EJECT) as u32,
         0,
         0
     );

@@ -1,16 +1,25 @@
 # Character Changes
 
+*Changelog for V0.18.2.*
+
 ## Legend
 
 <datatable>
 
-| Color                   | Meaning         |
-|:----------------------- | :-------------- |
-| <buff>Green</buff>      | Buff            |
-| <nerf>Red</nerf>        | Nerf            |
-| <ovhl>Light Blue</ovhl> | Rework/Overhaul |
-| <funny>Yellow</funny>   | A Funny         |
+| Color                   | Meaning                             |
+|:----------------------- |:----------------------------------- |
+| <buff>Green</buff>      | A buff.                             |
+| <nerf>Red</nerf>        | A nerf.                             |
+| <ovhl>Blue</ovhl>       | A rework or overhaul.               |
+| <funny>Yellow</funny>   | There’s a Funny Easter Egg. Can you find them all<funny>**...?**</funny> |
+| <wip>Purple</wip>       | This is subject to change.          |
 
 </datatable>
 
-Echo Fighters are located next to their base fighter in the list.
+## Glossary
+
+A character marked with **[NEW]** has received a Large-Scale Rework.
+
+“Cancel Frame” refers to First Actionable Frame (FAF).
+
+Characters are listed alphabetically.

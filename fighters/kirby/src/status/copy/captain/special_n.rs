@@ -65,7 +65,7 @@ unsafe extern "C" fn special_n_main_loop(fighter: &mut L2CFighterCommon) -> L2CV
 unsafe extern "C" fn special_n_situation_helper(fighter: &mut L2CFighterCommon) {
     if fighter.global_table[0x16].get_i32() == *SITUATION_KIND_GROUND {
         fighter.set_situation(SITUATION_KIND_GROUND.into());
-        GroundModule::correct(fighter.module_accessor, GroundCorrectKind(*GROUND_CORRECT_KIND_GROUND));
+        GroundModule::correct(fighter.module_accessor, GroundCorrectKind(*GROUND_CORRECT_KIND_GROUND_CLIFF_STOP_ATTACK));
         special_n_motion_helper(fighter, *FIGHTER_CAPTAIN_INSTANCE_WORK_ID_INT_GROUND_MOT);
         if !VarModule::is_flag(fighter.module_accessor, vars::captain::status::flag::SPECIAL_N_BOOST_POWER_KINETIC_SHIFTED) {
             KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_GROUND_STOP);
@@ -102,7 +102,7 @@ unsafe extern "C" fn special_n_situation_helper(fighter: &mut L2CFighterCommon) 
             0.0
         );
         KineticModule::enable_energy(fighter.module_accessor, *FIGHTER_KINETIC_ENERGY_ID_MOTION);
-        if VarModule::is_flag(fighter.module_accessor, vars::captain::status::flag::SPECIAL_N_BOOST_POWER_KINETIC_SHIFT) {
+        if VarModule::is_flag(fighter.module_accessor, vars::captain::status::flag::SPECIAL_N_BOOST_POWER_KINETIC_SHIFTED) {
             sv_kinetic_energy!(
                 reset_energy,
                 fighter,

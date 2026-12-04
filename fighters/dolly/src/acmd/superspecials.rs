@@ -102,7 +102,7 @@ unsafe extern "C" fn game_superspecialtriple(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         VarModule::set_int(agent.module_accessor, vars::dolly::status::int::SUPER_SPECIAL_TRIPLE_COUNT, 3);
         ArticleModule::generate_article(agent.module_accessor, *FIGHTER_DOLLY_GENERATE_ARTICLE_BURST, false, -1);
-        MotionModule::set_rate(agent.module_accessor, 1.0);
+        // MotionModule::set_rate(agent.module_accessor, 1.0);
     }
 }
 

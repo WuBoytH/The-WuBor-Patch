@@ -56,7 +56,7 @@ unsafe extern "C" fn game_appealhi(agent: &mut L2CAgentBase) {
         AttackModule::set_attack_height_all(agent.module_accessor, AttackHeight(*ATTACK_HEIGHT_HIGH), false);
     }
     wait(agent.lua_state_agent, 7.0);
-    if macros::is_excute(agent) { 
+    if macros::is_excute(agent) {
         AttackModule::clear_all(agent.module_accessor);
     }
     frame(agent.lua_state_agent, 39.0);
@@ -68,7 +68,7 @@ unsafe extern "C" fn game_appealhi(agent: &mut L2CAgentBase) {
         AttackModule::set_attack_height_all(agent.module_accessor, AttackHeight(*ATTACK_HEIGHT_HIGH), false);
     }
     wait(agent.lua_state_agent, 7.0);
-    if macros::is_excute(agent) { 
+    if macros::is_excute(agent) {
         AttackModule::clear_all(agent.module_accessor);
     }
 }
@@ -86,13 +86,13 @@ unsafe extern "C" fn effect_appealhi(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_pitb_sword1"), Hash40::new("tex_pitb_sword2"), 5, Hash40::new("swordl"), 0, 0, -0.2, Hash40::new("swordl"), 0, -10.4, -1.2, true, Hash40::new("pitb_sword"), Hash40::new("swordl"), 0, 0, 0, 180, 90, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.4, 0.1);
     }
-    frame(agent.lua_state_agent, 58.0);
-    if macros::is_excute(agent) {
-        macros::AFTER_IMAGE_OFF(agent, 2);
-    }
     frame(agent.lua_state_agent, 46.0);
     if macros::is_excute(agent) {
         macros::EFFECT(agent, Hash40::new("sys_smash_flash_s"), Hash40::new("swordl"), -0.014, -7.08, 0.693, 0, 0, 0, 0.8, 0, 0, 0, 0, 0, 0, true);
+    }
+    frame(agent.lua_state_agent, 58.0);
+    if macros::is_excute(agent) {
+        macros::AFTER_IMAGE_OFF(agent, 2);
     }
 }
 

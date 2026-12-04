@@ -149,8 +149,8 @@ unsafe extern "C" fn lucario_auraball_shoot_substatus(weapon: &mut L2CWeaponComm
 
 unsafe extern "C" fn lucario_auraball_shoot_main_fastshift(weapon: &mut L2CWeaponCommon) -> L2CValue {
     if VarModule::is_flag(weapon.module_accessor, vars::lucario_auraball::instance::flag::SPIRIT_BOMB) {
-        if AttackModule::is_infliction_status(weapon.module_accessor, *COLLISION_KIND_MASK_HIT)
-        || AttackModule::is_infliction_status(weapon.module_accessor, *COLLISION_KIND_MASK_SHIELD)
+        if (AttackModule::is_infliction_status(weapon.module_accessor, *COLLISION_KIND_MASK_HIT)
+        || AttackModule::is_infliction_status(weapon.module_accessor, *COLLISION_KIND_MASK_SHIELD))
         && !AttackModule::is_infliction(weapon.module_accessor, *COLLISION_KIND_MASK_REFLECTOR) {
             if !VarModule::is_flag(weapon.module_accessor, vars::lucario_auraball::status::flag::EXPLOSION) {
                 WorkModule::set_int(weapon.module_accessor, 30, *WEAPON_INSTANCE_WORK_ID_INT_LIFE);

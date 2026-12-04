@@ -48,7 +48,7 @@ unsafe extern "C" fn status_cliffrobbed(fighter: &mut L2CFighterCommon) -> L2CVa
         0.0
     );
 
-    let speed_x = (cliff_robbed_speed_x - 0.5 * air_brake_x * (CLIFF_ROBBED_FALL_FRAME * CLIFF_ROBBED_FALL_FRAME)) / CLIFF_ROBBED_FALL_FRAME;
+    let speed_x = (cliff_robbed_speed_x + 0.5 * air_brake_x * (CLIFF_ROBBED_FALL_FRAME * CLIFF_ROBBED_FALL_FRAME)) / CLIFF_ROBBED_FALL_FRAME;
 
     sv_kinetic_energy!(
         set_stable_speed,

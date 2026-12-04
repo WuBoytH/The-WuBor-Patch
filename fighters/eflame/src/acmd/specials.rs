@@ -123,7 +123,7 @@ unsafe extern "C" fn game_specialairhijump(agent: &mut L2CAgentBase) {
     //     notify_event_msc_cmd!(agent, Hash40::new_raw(0x2127e37c07), *GROUND_CLIFF_CHECK_KIND_ALWAYS); // Was ALWAYS_BOTH_SIDES
     // }
     frame(agent.lua_state_agent, 32.0);
-    macros::FT_MOTION_RATE(agent, 1.0);
+    // macros::FT_MOTION_RATE(agent, 1.0);
     if macros::is_excute(agent) {
         // KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: -7.0, z: 0.0});
         KineticModule::add_speed(agent.module_accessor, &Vector3f{x: 0.0, y: -4.0, z: 0.0});

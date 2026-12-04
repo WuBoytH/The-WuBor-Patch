@@ -53,11 +53,12 @@ unsafe extern "C" fn request_paint(
             for x in 0..10 {
                 let ink_param = &mut fighterinkling.ink_params[x];
                 if !ink_param.enabled {
-                    println!("enabling ink params for index {}", x);
+                    // println!("enabling ink params for index {}", x);
                     ink_param.enabled = true;
                     ink_param.raycheck_pos = *raycheck_pos;
 
-                    ink_param.some_vec = Vector2f{x: 0.0, y: 1.0};
+                    // The original stores the joint's Z position here, followed by 1.0.
+                    ink_param.some_vec = Vector2f{x: pos.z, y: 1.0};
 
                     ink_param.paint_size = *paint_size;
 
@@ -66,7 +67,7 @@ unsafe extern "C" fn request_paint(
                     let paint_life = WorkModule::get_param_float(module_accessor, hash40("param_private"), hash40("paint_life"));
                     ink_param.paint_life = paint_life;
 
-                    println!("{:#?}", ink_param);
+                    // println!("{:#?}", ink_param);
 
                     fighterinkling.ink_params[x] = *ink_param;
                     break;

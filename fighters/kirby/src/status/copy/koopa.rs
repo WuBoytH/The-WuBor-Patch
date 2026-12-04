@@ -99,7 +99,7 @@ unsafe extern "C" fn kirby_koopa_special_n_main_loop(fighter: &mut L2CFighterCom
             WorkModule::set_float(fighter.module_accessor, speed_mul_min, *FIGHTER_KOOPA_INSTANCE_WORK_ID_FLOAT_BREATH_SPEED_MUL);
             WorkModule::set_float(fighter.module_accessor, scale_min, *FIGHTER_KOOPA_INSTANCE_WORK_ID_FLOAT_BREATH_SCALE);
             let eff_handle = VarModule::get_int(fighter.module_accessor, vars::koopa::instance::int::FIREBALL_CHARGE_EFF_ID) as u32;
-            if !EffectModule::is_exist_effect(fighter.module_accessor, eff_handle) {
+            if EffectModule::is_exist_effect(fighter.module_accessor, eff_handle) {
                 EffectModule::kill(fighter.module_accessor, eff_handle, true, true);
                 VarModule::set_int(fighter.module_accessor, vars::koopa::instance::int::FIREBALL_CHARGE_EFF_ID, 0);
             }

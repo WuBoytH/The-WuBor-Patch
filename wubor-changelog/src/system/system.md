@@ -24,7 +24,7 @@ Hold Buffer is now limited to up to 24 frames.
 
 Spotdodges and Rolls now must have both the Shield button pressed and the stick in the proper position to be considered held for Hold Buffer.
 
-Lowered Tap Buffer from 9 frames to 6.
+Lowered Tap Buffer from 9 frames to 4.
 
 Inputs now persist on their current buffer state until the end of hitlag. This used to be exclusive to command inputs.
 
@@ -68,7 +68,7 @@ Removed
 
 ## Respawning
 
-Your character now starts lying down, then they get up as the platform stops moving. This was actually how Smash 64 worked, but has since been removed.
+Your character now starts lying down, then they get up as the platform stops moving. This was how Smash 64 worked, but has since been removed.
 
 You can also now Taunt while on the platform.
 
@@ -123,17 +123,15 @@ In addition, character traction was reduced for nearly every character, typicall
 
 ## Dashing
 
-The instant dashback window was reduced from 1 - 6 to 1 - 5.
+You can now dash back on any frame of dash.
 
-Fox Trot, Back Dash, and Attack can be performed as early as frame 6.
+Fox Trot and Attack can be performed as early as frame 6.
 
 Dash speed now uses your full dash speed when dashing back and forth instead of cutting it based on your current speed.
 
 Dash smoke and sound effects now play on frame 1.
 
-Turn Dash is removed. All instances of Turn Dash are now replaced by a regular Dash.
-
-When attempting to perform a Turn Dash, you will now enter Turn for a frame before beginning your dash backwards. This matches behavior in previous Smash games, and enables pivoting.
+Turn Dash is removed. When attempting to perform a Turn Dash, you will now enter Turn for a frame before beginning your dash backwards. This matches behavior in previous Smash games, and enables pivoting.
 
 * Ryu, Ken, Terry, and Kazuya will enter Back Walk for a frame before entering Back Dash, matching the above behavior.
 
@@ -183,6 +181,7 @@ Shield has been completely reworked:
 * Parry window reduced from 5 to 3 frames.
 * Parrying is now input by pressing Shield, not by releasing it.
   * Parrying can only be buffered for 5 frames, otherwise Parry won’t happen at all.
+  * Shield must have been released for at least 20 frames for a Parry attempt to be valid.
 * Shield pushback while parrying is now always 0.
 * Shield Release reduced from 11 to 5 frames.
 * It is impossible to Shield for 11 frames after beginning Shield Release (for 6 frames after you’re actionable).
@@ -264,15 +263,13 @@ While in Shield Break, fighters are still considered in Burnout, but their shiel
 
 Parry is now actionable immediately after hitstop.
 
-Parry now requires a new Shield press when performed consecutively. Shield must have been released for at least 21 frames before that press.
+Parry grants 6 frames of global intangibility.
+
+Parry now requires a new Shield press when performed consecutively. Chaining parries together ignores the 20 frame release window that Parry usually requires to be valid.
 
 Parry no longer gives an additional 3 frames of advantage to the defender.
 
 Parry now regenerates 20% of your shield health.
-
-Parry is now only intangible for the first 2 frames of the animation (not including hitlag).
-
-If Parry is canceled into an action before the intangibility runs out, that action is granted 6 frames of intangibility.
 
 ## Dodges
 

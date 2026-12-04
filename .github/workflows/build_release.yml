@@ -95,7 +95,7 @@ jobs:
           prerelease: false
           body: |
             Full release of the latest version. DO NOT PUBLISH UNTIL THIS BODY HAS BEEN UPDATED.
-            [You can view the full changelog for this version here.](https://drive.google.com/drive/folders/1yjnSZ5ZIBclAStsjJV1ODlBnJ3FYUaoD?usp=sharing)
+            [You can view the full changelog for this version here.](https://wuboyth.github.io/The-WuBor-Patch/index.html)
 
             ## Installation
 

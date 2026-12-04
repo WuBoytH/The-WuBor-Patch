@@ -198,11 +198,11 @@ Jab 3:
 ### Down Air
 
 * <ovhl>Startup decreased (10 > 6).</ovhl>
-* The four hits now start on frames 6 / 13 / 21 / 29 instead of 10 / 18 / 26 / 34.
+* The four hits now start on frames 6 / 14 / 22 / 30 instead of 10 / 18 / 26 / 34.
 * The hitbox values are unchanged from vanilla.
 * **Cancel Frame:** 57 > 52
 * <ovhl>**Landing Lag:** 16 > 20</ovhl>
-* **Autocancel Frame:** 47 > 42
+* **Autocancel Frame:** 47 > 43
 
 ### Air Grab (Rope Snake)
 

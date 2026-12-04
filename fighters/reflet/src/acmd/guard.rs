@@ -35,6 +35,8 @@ unsafe extern "C" fn game_guardcancelattack(agent: &mut L2CAgentBase) {
             AttackModule::clear_all(agent.module_accessor);
         }
     }
+    frame(agent.lua_state_agent, 29.0);
+    MiscModule::calc_motion_rate_from_cancel_frame(agent, 29.0, 9.0);
 }
 
 unsafe extern "C" fn effect_guardcancelattack(agent: &mut L2CAgentBase) {

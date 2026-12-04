@@ -451,6 +451,10 @@ Anvil:
   * <buff>Gold: 4/4 > 2/2</buff>
   * <nerf>Diamond: 1/1 > 2/2</nerf>
 
+### Neutral Special (Place Block)
+
+* Increased the placed block's hurtbox size (4.8u > 6u).
+
 ### Side Special
 
 * <nerf>Four frames of startup added to the Minecart (18 > 22).</nerf>

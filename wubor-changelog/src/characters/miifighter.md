@@ -122,22 +122,22 @@ The ground and air versions use the same hitboxes.
 
 |         | Active Frames         | Hitbox                          | Damage | Angle | BKB | FKB | KBG |
 |:------- |:--------------------- |:------------------------------- |:------ |:----- |:--- |:--- |:--- |
-| Vanilla | 3                     | First hit (body)                | 0.8    | 80    | 0   | 170 | 100 |
-| Vanilla | 3                     | First hit (front)               | 0.8    | 105   | 0   | 160 | 100 |
-| Vanilla | 5-6, 8-9, 11-12       | Multi-hit (airborne opponents)  | 0.8    | 367   | 0   | 80  | 100 |
-| Vanilla | 5-6, 8-9, 11-12       | Multi-hit (grounded opponents)  | 0.8    | 70    | 0   | 90  | 100 |
-| Vanilla | 14                    | Multi-hit (airborne opponents)  | 0.8    | 367   | 0   | 80  | 100 |
-| Vanilla | 14                    | Multi-hit (grounded opponents)  | 0.8    | 367   | 0   | 50  | 100 |
-| Vanilla | 19-20                 | Final hit                       | 9      | 89    | 74  | 0   | 71  |
-| WuBor   | 3                     | First hit (body)                | 0.8    | 80    | 0   | 170 | 100 |
-| WuBor   | 3                     | First hit (front)               | 0.8    | 80    | 0   | 160 | 100 |
-| WuBor   | 5-6, 8-9, 11-12, 14   | Multi-hit (airborne opponents)  | 0.8    | 367   | 0   | 80  | 100 |
-| WuBor   | 5-6, 8-9, 11-12, 14   | Multi-hit (grounded opponents)  | 0.8    | 367   | 0   | 90  | 100 |
-| WuBor   | 19-20                 | Final hit                       | 9      | 89    | 74  | 0   | 71  |
+| Vanilla | 3-4                   | First hit (body)                | 0.8    | 80    | 0   | 170 | 100 |
+| Vanilla | 3-4                   | First hit (front)               | 0.8    | 105   | 0   | 160 | 100 |
+| Vanilla | 6-7, 9-10, 12-13      | Multi-hit (airborne opponents)  | 0.8    | 367   | 0   | 80  | 100 |
+| Vanilla | 6-7, 9-10, 12-13      | Multi-hit (grounded opponents)  | 0.8    | 70    | 0   | 90  | 100 |
+| Vanilla | 15                    | Multi-hit (airborne opponents)  | 0.8    | 367   | 0   | 80  | 100 |
+| Vanilla | 15                    | Multi-hit (grounded opponents)  | 0.8    | 367   | 0   | 50  | 100 |
+| Vanilla | 20-21                 | Final hit                       | 9      | 89    | 74  | 0   | 71  |
+| WuBor   | 3-4                   | First hit (body)                | 0.8    | 80    | 0   | 170 | 100 |
+| WuBor   | 3-4                   | First hit (front)               | 0.8    | 80    | 0   | 160 | 100 |
+| WuBor   | 6-7, 9-10, 12-13, 15  | Multi-hit (airborne opponents)  | 0.8    | 367   | 0   | 80  | 100 |
+| WuBor   | 6-7, 9-10, 12-13, 15  | Multi-hit (grounded opponents)  | 0.8    | 367   | 0   | 90  | 100 |
+| WuBor   | 20-21                 | Final hit                       | 9      | 89    | 74  | 0   | 71  |
 
 </datatable>
 
-* Can no longer grab ledges while rising (in vanilla it can grab ledges in front from frame 10). It can still grab ledges on both sides from frame 21, after the final hit.
+* Can no longer grab ledges while rising (in vanilla it can grab ledges in front from frame 11). It can still grab ledges on both sides from frame 22, after the final hit.
 
 ## Grabs and Throws
 

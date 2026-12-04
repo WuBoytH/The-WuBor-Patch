@@ -554,7 +554,7 @@ Rage Drive:
 
 </datatable>
 
-* **Cancel Frame (Rage Drive):** 54 (unchanged)
+* **Cancel Frame (Rage Drive):** 53 (unchanged)
 
 ## Grabs and Throws
 

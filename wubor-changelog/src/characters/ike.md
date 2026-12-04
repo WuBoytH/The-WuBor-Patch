@@ -152,7 +152,7 @@ The hitbox on Ike pulls opponents towards the spot where the pillar will erupt.
 * <ovhl>In the air, the ending animation can now be cancelled, but still transitions into Special Fall if nothing is pressed, similarly to the attack.</ovhl>
 * <ovhl>The attack’s hitbox has been extended so Ike can hit opponents slightly behind him. This sends the opponents behind Ike. (Isn’t that anime as heck?)</ovhl>
 * <ovhl>Can only be used once in the air, even if he gets hit.</ovhl>
-* The first frames of the attack animation are sped up, making the attack 3 frames shorter overall.
+* The first frames of the attack animation are sped up, making the attack 6 frames shorter overall.
 * <buff>The aerial attack now deals the same damage as the grounded one.</buff>
 
 <datatable>
@@ -165,8 +165,8 @@ The hitbox on Ike pulls opponents towards the spot where the pillar will erupt.
 
 </datatable>
 
-* <buff>**Cancel Frame (Attack, Ground):** 35 > 32</buff>
-* <buff>**Cancel Frame (Attack, Air):** 45 > 42</buff>
+* <buff>**Cancel Frame (Attack, Ground):** 35 > 29</buff>
+* <buff>**Cancel Frame (Attack, Air):** 45 > 39</buff>
 * <buff>**Cancel Frame (Ending, Ground):** 28 > 20</buff>
 * <buff>**Cancel Frame (Ending, Air):** 18 (could not be cancelled in vanilla)</buff>
 

@@ -10,7 +10,7 @@ unsafe extern "C" fn slide_bounce_pre(fighter: &mut L2CFighterCommon) -> L2CValu
         true,
         *FIGHTER_STATUS_WORK_KEEP_FLAG_ALL_FLAG,
         *FIGHTER_STATUS_WORK_KEEP_FLAG_ALL_INT,
-        *FIGHTER_STATUS_WORK_KEEP_FLAG_ALL_FLAG,
+        *FIGHTER_STATUS_WORK_KEEP_FLAG_ALL_FLOAT,
         0
     );
     FighterStatusModuleImpl::set_fighter_status_data(
@@ -34,7 +34,7 @@ unsafe extern "C" fn slide_bounce_init(fighter: &mut L2CFighterCommon) -> L2CVal
         reset_energy,
         fighter,
         FIGHTER_KINETIC_ENERGY_ID_STOP,
-        ENERGY_STOP_RESET_TYPE_AIR, 
+        ENERGY_STOP_RESET_TYPE_AIR,
         0.0,
         0.0,
         0.0,

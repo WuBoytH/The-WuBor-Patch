@@ -68,9 +68,9 @@ Jab 2:
 
 |         | Active Frames | Hitbox                        | Damage | Angle | BKB | FKB | KBG |
 |:------- |:------------- |:----------------------------- |:------ |:----- |:--- |:--- |:--- |
-| Vanilla | 7             | Inner                         | 1.4    | 361   | 42  | 0   | 8   |
-| Vanilla | 7             | Outer                         | 1.4    | 361   | 38  | 0   | 8   |
-| Vanilla | 7             | Low (grounded opponents only) | 1.4    | 361   | 38  | 0   | 8   |
+| Vanilla | 7-8           | Inner                         | 1.4    | 361   | 42  | 0   | 8   |
+| Vanilla | 7-8           | Outer                         | 1.4    | 361   | 38  | 0   | 8   |
+| Vanilla | 7-8           | Low (grounded opponents only) | 1.4    | 361   | 38  | 0   | 8   |
 | WuBor   | 9-11          | Inner                         | 1.5    | 55    | 45  | 0   | 25  |
 | WuBor   | 9-11          | Outer                         | 1.5    | 74    | 40  | 0   | 25  |
 | WuBor   | 9-11          | Low (grounded opponents only) | 1.5    | 76    | 40  | 0   | 25  |
@@ -116,9 +116,9 @@ Rapid Jab Finisher:
 
 |         | Active Frames | Hitbox | Damage | Angle | BKB | FKB | KBG |
 |:------- |:------------- |:------ |:------ |:----- |:--- |:--- |:--- |
-| Vanilla | 15-19         | Early  | 10     | 50    | 78  | 0   | 71  |
-| Vanilla | 20-25         | Late   | 8      | 50    | 80  | 0   | 65  |
-| WuBor   | 15-25         | —      | 3      | 367   | 0   | 10  | 80  |
+| Vanilla | 15-20         | Early  | 10     | 50    | 78  | 0   | 71  |
+| Vanilla | 21-26         | Late   | 8      | 50    | 80  | 0   | 65  |
+| WuBor   | 15-26         | —      | 3      | 367   | 0   | 10  | 80  |
 
 </datatable>
 
@@ -141,12 +141,12 @@ Forward Tilt 3:
 
 |         | Active Frames | Damage | Angle | BKB | FKB | KBG |
 |:------- |:------------- |:------ |:----- |:--- |:--- |:--- |
-| Vanilla | 14            | 7      | 81    | 70  | 0   | 68  |
-| WuBor   | 14            | 7      | 81    | 60  | 0   | 60  |
+| Vanilla | 14-15         | 7      | 81    | 70  | 0   | 68  |
+| WuBor   | 14-15         | 7      | 81    | 60  | 0   | 60  |
 
 </datatable>
 
-* <buff>**Cancel Frame:** 40 > 33</buff>
+* <buff>**Cancel Frame:** 39 > 33</buff>
 
 ### Down Tilt
 
@@ -158,9 +158,9 @@ Forward Tilt 3:
 
 |         | Active Frames | Hitbox | Damage | Angle | BKB | FKB | KBG |
 |:------- |:------------- |:------ |:------ |:----- |:--- |:--- |:--- |
-| Vanilla | 7             | Inner  | 5      | 85    | 70  | 0   | 55  |
-| Vanilla | 7             | Outer  | 6      | 78    | 70  | 0   | 55  |
-| WuBor   | 11            | —      | 6      | 50    | 70  | 0   | 30  |
+| Vanilla | 7-8           | Inner  | 5      | 85    | 70  | 0   | 55  |
+| Vanilla | 7-8           | Outer  | 6      | 78    | 70  | 0   | 55  |
+| WuBor   | 11-12         | —      | 6      | 50    | 70  | 0   | 30  |
 
 </datatable>
 
@@ -291,10 +291,10 @@ Afterburner Kick (Up):
 
 |         | Active Frames | Damage | Angle    | BKB | FKB     | KBG |
 |:------- |:------------- |:------ |:-------- |:--- |:------- |:--- |
-| Vanilla | 7-8           | 6      | 40 / 38  | 60  | 0       | 50  |
-| Vanilla | 9-11          | 7      | 65 / 60  | 60  | 0       | 35  |
-| Vanilla | 12-13         | 7      | 83 / 78  | 55  | 0       | 33  |
-| Vanilla | 14-18         | 6      | 100 / 95 | 0   | 60 / 50 | 112 |
+| Vanilla | 7-9           | 6      | 40 / 38  | 60  | 0       | 50  |
+| Vanilla | 10-12         | 7      | 65 / 60  | 60  | 0       | 35  |
+| Vanilla | 13-14         | 7      | 83 / 78  | 55  | 0       | 33  |
+| Vanilla | 15-19         | 6      | 100 / 95 | 0   | 60 / 50 | 112 |
 | WuBor   | 12-14         | 6      | 70       | 80  | 0       | 40  |
 | WuBor   | 15-17         | 7      | 80       | 80  | 0       | 35  |
 | WuBor   | 18-19         | 7      | 90       | 80  | 0       | 33  |

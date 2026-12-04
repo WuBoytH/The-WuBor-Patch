@@ -78,7 +78,7 @@ unsafe extern "C" fn c_236236_r(
                 }
             }
 
-            if data.back(class.lr as f32) || data.front_up(class.lr as f32) {
+            if data.back(class.lr as f32) || data.back_up(class.lr as f32) {
                 class.state = 6;
                 class.command_timer = 0;
             }

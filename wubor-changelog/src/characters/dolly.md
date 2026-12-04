@@ -601,8 +601,8 @@ Dunk:
 <ovhl>**Buster Wolf (236236 B)**</ovhl>
 
 * <ovhl>Terry can cancel Buster Wolf 2 to perform Rising Force by inputting 236B > [2]8A before the launcher occurs. Additionally, if Terry has another Super Special charge, he can cancel Buster Wolf 2 into Power Geyser. Neither of these follow-ups suffer from Special Cancel damage reduction.</ovhl>
-* <nerf>The dash’s hitbox now comes out on frame 18 (was frame 14).</nerf>
-* <buff>Heavy Armor now lasts longer (frames 1-15 > 1-19).</buff>
+* <nerf>The dash’s hitbox now comes out on frame 19 (was frame 14).</nerf>
+* <buff>Heavy Armor now lasts longer (frames 1-15 > 1-20).</buff>
 * <nerf>The punching arm is no longer intangible during the dash.</nerf>
 * <nerf>**Cancel Frame (on whiff):** 66 > 70</nerf>
 

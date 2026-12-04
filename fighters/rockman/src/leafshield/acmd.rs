@@ -65,5 +65,5 @@ pub fn install(agent: &mut Agent) {
 
     agent.acmd("game_fly", game_fly, Priority::Low);
 
-    agent.acmd("game_flyreverse", game_shield, Priority::Low);
+    agent.acmd("game_flyreverse", game_fly, Priority::Low);
 }

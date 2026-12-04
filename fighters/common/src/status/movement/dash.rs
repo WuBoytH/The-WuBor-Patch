@@ -676,7 +676,7 @@ unsafe extern "C" fn fgc_dashback_main_loop(fighter: &mut L2CFighterCommon) -> L
         fighter.pop_lua_stack(1).get_bool()
     } && fighter.global_table[PAD_FLAG].get_i32() & *FIGHTER_PAD_FLAG_ATTACK_TRIGGER != 0
     && !WorkModule::is_flag(fighter.module_accessor, *FIGHTER_STATUS_DASH_FLAG_NO_S4) {
-        if ItemModule::get_shoot_item_bullet(fighter.module_accessor, 0) <= 0 {
+        if ItemModule::get_shoot_item_bullet(fighter.module_accessor, 0) > 0 {
             fighter.change_status(FIGHTER_STATUS_KIND_ITEM_SHOOT_WAIT.into(), true.into());
             return 1.into();
         }
@@ -738,11 +738,13 @@ unsafe extern "C" fn fgc_dashback_main_loop(fighter: &mut L2CFighterCommon) -> L
     if WorkModule::is_enable_transition_term(fighter.module_accessor, *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_TURN_DASH)
     && fighter.global_table[CMD_CAT1].get_i32() & *FIGHTER_PAD_CMD_CAT1_FLAG_DASH != 0 {
         fighter.change_status(FIGHTER_STATUS_KIND_DASH.into(), true.into());
+        return true.into();
     }
 
     if WorkModule::is_enable_transition_term(fighter.module_accessor, *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_TURN)
     && fighter.sub_check_command_walk().get_bool() {
         fighter.change_status(FIGHTER_STATUS_KIND_WALK.into(), true.into());
+        return true.into();
     }
 
     // if fighter.global_table[CMD_CAT1].get_i32() & *FIGHTER_PAD_CMD_CAT1_FLAG_TURN_DASH != 0 && {

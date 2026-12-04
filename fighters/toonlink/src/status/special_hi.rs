@@ -210,12 +210,7 @@ unsafe extern "C" fn toonlink_special_hi_end_situation_check(fighter: &mut L2CFi
         return 1.into();
     }
     else {
-        if fighter.global_table[PREV_SITUATION_KIND].get_i32() == *SITUATION_KIND_GROUND
-        && fighter.global_table[PREV_SITUATION_KIND].get_i32() == *SITUATION_KIND_AIR {
-            return 1.into();
-        }
-        if fighter.global_table[PREV_SITUATION_KIND].get_i32() != *SITUATION_KIND_GROUND
-        && fighter.global_table[PREV_SITUATION_KIND].get_i32() == *SITUATION_KIND_GROUND {
+        if StatusModule::is_situation_changed(fighter.module_accessor) {
             return 1.into();
         }
     }

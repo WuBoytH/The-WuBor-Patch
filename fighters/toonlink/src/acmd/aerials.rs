@@ -77,7 +77,7 @@ unsafe extern "C" fn game_attackairlw(agent: &mut L2CAgentBase) {
         macros::SET_SPEED_EX(agent, 0, 1.6, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
         WorkModule::off_flag(agent.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_NO_SPEED_OPERATION_CHK);
         KineticModule::suspend_energy(agent.module_accessor, *FIGHTER_KINETIC_ENERGY_ID_CONTROL);
-        if StatusModule::prev_status_kind(agent.module_accessor, 0) == *FIGHTER_STATUS_KIND_DAMAGE_FLY {
+        if StatusModule::prev_status_kind(agent.module_accessor, 0) != *FIGHTER_STATUS_KIND_DAMAGE_FLY {
             WorkModule::on_flag(agent.module_accessor, *FIGHTER_STATUS_WORK_ID_FLAG_RESERVE_GRAVITY_STABLE_UNABLE);
         }
         JostleModule::set_status(agent.module_accessor, false);
@@ -88,6 +88,7 @@ unsafe extern "C" fn game_attackairlw(agent: &mut L2CAgentBase) {
     }
     frame(agent.lua_state_agent, 17.0);
     if macros::is_excute(agent) {
+        JostleModule::set_status(agent.module_accessor, true);
         WorkModule::on_flag(agent.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_NO_SPEED_OPERATION_CHK);
         macros::SET_SPEED_EX(agent, 0, -3.8, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
         WorkModule::off_flag(agent.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_NO_SPEED_OPERATION_CHK);

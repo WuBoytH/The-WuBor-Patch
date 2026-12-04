@@ -3,7 +3,7 @@ use super::*;
 unsafe extern "C" fn game_guardcancelattack(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 1.0);
     macros::FT_MOTION_RATE(agent, 8.0 / 2.0);
-    frame(agent.lua_state_agent, 2.0);
+    frame(agent.lua_state_agent, 3.0);
     macros::FT_MOTION_RATE(agent, 1.0);
     frame(agent.lua_state_agent, 4.0);
     if macros::is_excute(agent) {

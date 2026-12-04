@@ -448,7 +448,7 @@ Slash (frames counted from the start of the slash):
 
 * An Invincible Uppercut, the Dragon Fist, the **DP!!!**
 * Normal Version: Upper-Body Invincible on frame 1 on the ground, on frame 3 in the air. Invincibility goes away on frame 10.
-* EX Version: Fully Intangible on frame 1 on the ground and in the air. Intangibility goes away on frame 9.
+* EX Version: Fully Intangible on frame 1 on the ground and in the air. Intangibility goes away on frame 10.
 * Both versions deal two hits. The second hit launches out.
 * Only cancels into One More!.
 
@@ -460,8 +460,8 @@ Grounded:
 |:------- |:------------- |:------ |:------ |:----- |:--- |:--- |:--- |
 | Normal  | 10-11         | Hit 1  | 3      | 79    | 0   | 100 | 100 |
 | Normal  | 12-23         | Hit 2  | 6      | 40    | 70  | 0   | 80  |
-| EX      | 7-8           | Hit 1  | 3      | 79    | 0   | 100 | 100 |
-| EX      | 9-20          | Hit 2  | 9      | 40    | 75  | 0   | 85  |
+| EX      | 8-9           | Hit 1  | 3      | 79    | 0   | 100 | 100 |
+| EX      | 10-20         | Hit 2  | 9      | 40    | 75  | 0   | 85  |
 
 </datatable>
 
@@ -473,8 +473,8 @@ Aerial:
 |:------- |:------------- |:------ |:------ |:----- |:--- |:--- |:--- |
 | Normal  | 10-11         | Hit 1  | 3      | 79    | 0   | 100 | 100 |
 | Normal  | 12-23         | Hit 2  | 5      | 40    | 70  | 0   | 80  |
-| EX      | 7-8           | Hit 1  | 3      | 79    | 0   | 100 | 100 |
-| EX      | 9-20          | Hit 2  | 8      | 40    | 75  | 0   | 85  |
+| EX      | 8-9           | Hit 1  | 3      | 79    | 0   | 100 | 100 |
+| EX      | 10-20         | Hit 2  | 8      | 40    | 75  | 0   | 85  |
 
 </datatable>
 

@@ -439,7 +439,7 @@ Jab 1:
 * The parry window is frames 6-27, the same as vanilla Counter.
 * A successful Parry can also be canceled into N.Dash or an Unstance Cancel. N.Dash is invulnerable on frames 1-14 when canceled into this way.
 * When canceled into from a successful Parry, the parry window is frames 1-23.
-* **Cancel Frame:** 65 (61 when canceled into from a successful Parry)
+* **Cancel Frame:** 65 (57 when canceled into from a successful Parry)
 
 ### N.Side Special - Close Call
 

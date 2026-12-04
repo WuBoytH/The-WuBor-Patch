@@ -201,8 +201,8 @@ Down Tilt 2:
 | Vanilla | 9-12          | Hit 1 late, knee                    | 5.25   | 70    | 20  | 0   | 30  |
 | Vanilla | 9-12          | Hit 1 late, foot (grounded opponents) | 5.25 | 55 | 50 | 0 | 110 |
 | Vanilla | 9-12          | Hit 1 late, foot (airborne opponents) | 5.25 | 100   | 20  | 0   | 30  |
-| Vanilla | 17            | Hit 2                               | 12     | 361   | 25  | 0   | 106 |
-| Vanilla | 18-25         | Hit 2 late                          | 9      | 361   | 25  | 0   | 106 |
+| Vanilla | 17-18         | Hit 2                               | 12     | 361   | 25  | 0   | 106 |
+| Vanilla | 19-26         | Hit 2 late                          | 9      | 361   | 25  | 0   | 106 |
 | WuBor   | 7-12          | Hit 1                               | 5      | 367   | 40  | 40  | 30  |
 | WuBor   | 20-21         | Hit 2                               | 10     | 361   | 35  | 0   | 101 |
 | WuBor   | 22-33         | Hit 2 late                          | 5      | 361   | 40  | 0   | 101 |

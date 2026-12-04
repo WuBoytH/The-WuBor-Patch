@@ -91,7 +91,7 @@
   - [Steve](./characters/pickel.md)
   - [Terry](./characters/dolly.md)
   - [Toon Link](./characters/toonlink.md)
-  - [Villager](./characters/villager.md)
+  - [Villager](./characters/murabito.md)
   - [Wario](./characters/wario.md)
   - [Wii Fit Trainer](./characters/wiifit.md)
   - [Wolf](./characters/wolf.md)

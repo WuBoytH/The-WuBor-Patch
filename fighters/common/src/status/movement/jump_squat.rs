@@ -297,7 +297,8 @@ fn nro_hook(info: &skyline::nro::NroInfo) {
             status_jumpsquat_main,
             sub_jump_squat_uniq_check_sub,
             uniq_process_jumpsquat_exec_status_param,
-            sub_jump_squat_uniq_check_sub_mini_attack
+            sub_jump_squat_uniq_check_sub_mini_attack,
+            status_end_jumpsquat
         );
     }
 }

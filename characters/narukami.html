@@ -1,0 +1,838 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Yu Narukami - The WuBor Patch Complete Changelog</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../style-e51a99ff.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "../searchindex-5fd417ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-7410a75d.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The WuBor Patch Complete Changelog</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="yu-narukami"><a class="header" href="#yu-narukami">Yu Narukami</a></h1>
+<p><em>We’ve replaced Lucina with a brand new move set inspired by Yu Narukami’s appearance in Persona 4 Arena. Lucina’s skins have been fully replaced with Yu in the WuBoy Ultimate Modpack, so it was only fitting that this became our premiere challenge for The WuBor Patch.</em></p>
+<h2 id="stats"><a class="header" href="#stats">Stats</a></h2>
+<ul>
+<li><strong>Air Dash Tier:</strong> Average</li>
+<li><strong>Weight:</strong> 81</li>
+<li><strong>Jump Squat:</strong> 4 frames</li>
+<li><strong>Ground Friction:</strong> 0.08</li>
+<li><strong>Initial Dash Speed:</strong> 1.7</li>
+<li><strong>Run Speed:</strong> 1.6</li>
+<li><strong>Run Acceleration (Base):</strong> 0.04</li>
+<li><strong>Run Acceleration (Additional):</strong> 0.082</li>
+<li><strong>Walk Speed:</strong> 1.1</li>
+<li><strong>Air Speed:</strong> 1.142</li>
+<li><strong>Air Acceleration (Base):</strong> 0.045</li>
+<li><strong>Air Acceleration (Additional):</strong> 0</li>
+<li><strong>Air Friction:</strong> 0.006</li>
+<li><strong>Gravity:</strong> 0.1</li>
+<li><strong>Fall Speed:</strong> 1.68</li>
+<li><strong>Fast Fall Speed:</strong> 2.688</li>
+<li><strong>Short Hop Height:</strong> 14</li>
+<li><strong>Full Hop Height:</strong> 28</li>
+<li><strong>Air Jump Height:</strong> 28</li>
+</ul>
+<h2 id="system"><a class="header" href="#system">System</a></h2>
+<h3 id="the-sp-gauge"><a class="header" href="#the-sp-gauge">The SP Gauge</a></h3>
+<ul>
+<li>Yu also has an SP Gauge, lifted from Persona 4 Arena.</li>
+<li>Hitting the opponent will build your SP Gauge, which is indicated by a glowing effect around Yu’s hands once he has at least 25 SP.</li>
+<li>When it becomes possible, we will add a visible meter above Yu’s battle UI instead.</li>
+<li>The SP Gauge can store up to 100 SP, which is then spent on EX moves and One More!.</li>
+<li>A star will appear above Yu’s head for every 25 SP he’s gained.</li>
+<li>Using both One More! and EX Moves will decrease the meter by 25 SP, while Supers decrease the meter by 50 SP.</li>
+<li>Yu gains SP equal to 75% of the damage he deals. Hitting a shield gives a tenth of that.</li>
+<li>The gauge is emptied when Yu loses a stock.</li>
+</ul>
+<h3 id="awakening"><a class="header" href="#awakening">Awakening</a></h3>
+<ul>
+<li>Yu also has a passive perk from Persona 4 Arena Ultimax called <strong>Awakening.</strong></li>
+<li>At 100% or more, Yu takes x0.8 damage, and his meter cap increases from 100 to 150.</li>
+<li>Yu also instantly gains 50 SP.</li>
+<li>Yu can only activate Awakening if he is safely on the ground.</li>
+<li>We’ve also lowered his weight value from Lucina’s (90 &gt; 81) to make up for any accidental knockback reduction.</li>
+<li>This change makes Yu more vulnerable to early KOs, but more resilient at higher percent, compared to Lucina.</li>
+</ul>
+<h3 id="one-more-cancel"><a class="header" href="#one-more-cancel">One More! Cancel</a></h3>
+<ul>
+<li>Yu’s Down Special is a primary mechanic from Persona 4 Arena Ultimax, the <strong>One More!</strong> Cancel.</li>
+<li>Unlike other characters’ specials, Yu can One More! Cancel out of any of his attacks that hit or are blocked, as well as out of a throw once the opponent is released, and will cancel its animation, at the cost of 25 SP.</li>
+<li>The exact effects of One More! Cancels are detailed in the Specials section.</li>
+</ul>
+<h3 id="ex-moves"><a class="header" href="#ex-moves">EX Moves</a></h3>
+<ul>
+<li>Inputting a command input will cause Yu to perform an EX Move.</li>
+<li>EX Moves have different properties compared to their normal counterparts.</li>
+<li>Moves that can be EX’d will have a <funny><strong>(EX)</strong></funny> next to their name.</li>
+<li>Command inputs only read the Special button.</li>
+<li>If Yu does not have enough SP, the command input performs the normal version instead.</li>
+<li>While performing an EX move, <strong>you are unable to gain SP until the move ends.</strong></li>
+<li>You will also have a 0.1x multiplier on SP gain for 180 frames (3 seconds). The same penalty applies after a One More! Cancel or a Super.</li>
+</ul>
+<h3 id="cancel-system"><a class="header" href="#cancel-system">Cancel System</a></h3>
+<ul>
+<li><buff><strong>Jabs</strong></buff> cancel into <orng><strong>Tilts</strong></orng> and <wip><strong>Specials</strong></wip>.</li>
+<li><orng><strong>Tilts</strong></orng> cancel into <wip><strong>Specials</strong></wip>.</li>
+<li><orng><strong>Aerials</strong></orng> are all cancelable into <wip><strong>Specials</strong></wip>, and into Jump except for <orng><strong>Down Air</strong></orng>.</li>
+<li>Dash Attack and <nerf><strong>Smash Attacks</strong></nerf> only cancel into One More! and Supers.</li>
+<li>Heroic Bravery’s slash, Raging Lion’s dive and Big Gamble also only cancel into One More! and Supers.</li>
+<li>All of these cancels work on hit or block, except for Jump cancels, which only work on hit.</li>
+</ul>
+<h3 id="moveset"><a class="header" href="#moveset">Moveset</a></h3>
+<ul>
+<li>Moves will be listed as such: <ovhl><strong>Jab 1 (5A)</strong></ovhl></li>
+<li>Meaning that Yu’s Jab 1 is based off of his 5A attack in Persona 4 Arena Ultimax.</li>
+<li>If there isn’t a move referenced, the animation is unchanged.</li>
+</ul>
+<h3 id="shadow-yu"><a class="header" href="#shadow-yu">Shadow Yu</a></h3>
+<ul>
+<li>Shadow Yu is currently disabled: the costume check in the code is switched off, so costumes 7 and 8 play as normal Yu.</li>
+<li>If you select costumes 7 or 8, you instead play as Shadow Yu!</li>
+<li>Shadow Yu has all of the same moves as normal Yu, but has a few key differences.</li>
+<li>Shadow Yu always has a 0.8x modifier on his damage output, but he also has a 0.92x damage reduction multiplier.</li>
+<li>This is to replicate Shadow characters in Persona 4 Arena Ultimax, who deal less damage but have more HP.</li>
+<li>Shadow Yu also gains SP faster than normal Yu (100% of the damage dealt instead of 75%).</li>
+<li>In order to better differentiate him from Yu, Shadow Yu also has his own voice and has a blue aura around him at all times.</li>
+</ul>
+<h3 id="shadow-frenzy"><a class="header" href="#shadow-frenzy">Shadow Frenzy</a></h3>
+<ul>
+<li>Shadow Frenzy is currently disabled along with Shadow Yu.</li>
+<li>Shadow Yu does not have <strong>Awakening.</strong> Instead, he has <strong>Shadow Frenzy!</strong></li>
+<li>You can activate it by pressing Up-Taunt after hitting an opponent while he has at least 25 SP, which will cause him to perform a burst with fixed knockback.</li>
+<li>His hands will start to glow <wip>Purple</wip> and his SP will slowly drain at 1 SP per every 12 frames.</li>
+<li>A full 100 SP meter will completely drain in 1200 frames, or around 20 seconds.</li>
+<li>You will also be <strong>unable to gain SP while it is active.</strong></li>
+<li>However, during <strong>Shadow Frenzy</strong>, Shadow Yu can perform EX moves at 10 SP instead of 25 SP, and Super moves at 20 SP instead of 50 SP!</li>
+<li>That said, as long as Yu has SP left over while in <strong>Shadow Frenzy</strong>, he can use any action that costs meter.</li>
+<li>Jabs and Tilts are also jump-cancelable, and Specials can cancel into other Specials.</li>
+<li><strong>Shadow Frenzy</strong> can also be activated outside of a combo by performing an Up Taunt, then pressing Up Taunt again with at least 25 SP.</li>
+</ul>
+<p>Burst:</p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Version</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">9-12</td><td style="text-align: left">Grounded</td><td style="text-align: left">0</td><td style="text-align: left">80</td><td style="text-align: left">30</td><td style="text-align: left">80</td><td style="text-align: left">60</td></tr>
+<tr><td style="text-align: left">9-12</td><td style="text-align: left">Aerial</td><td style="text-align: left">0</td><td style="text-align: left">85</td><td style="text-align: left">35</td><td style="text-align: left">80</td><td style="text-align: left">60</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 37</li>
+</ul>
+<h3 id="training-mode"><a class="header" href="#training-mode">Training Mode</a></h3>
+<ul>
+<li>In Training Mode, while shielding, pressing Right Taunt will increase your SP Gauge by 25 SP, and pressing Left Taunt will decrease it by 25 SP.</li>
+</ul>
+<h3 id="guard-cancel-attack"><a class="header" href="#guard-cancel-attack">Guard Cancel Attack</a></h3>
+<ul>
+<li>Uses the animation of Forward Throw.</li>
+<li>See <a href="../system/system.html#guard-cancels-new">Guard Cancels</a> in System Changes.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">10-12</td><td style="text-align: left">8</td><td style="text-align: left">361</td><td style="text-align: left">80</td><td style="text-align: left">0</td><td style="text-align: left">0</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 56</li>
+</ul>
+<h2 id="normals"><a class="header" href="#normals">Normals</a></h2>
+<ul>
+<li>Note: Jabs and Tilts are Special and Super Cancellable. Any other cancels will be noted in each move’s description.</li>
+</ul>
+<h3 id="jab-1"><a class="header" href="#jab-1">Jab 1</a></h3>
+<p><ovhl><strong>Jab 1 (5A)</strong></ovhl></p>
+<ul>
+<li>Cancellable into Tilts.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">4-5</td><td style="text-align: left">2</td><td style="text-align: left">361</td><td style="text-align: left">20</td><td style="text-align: left">0</td><td style="text-align: left">16</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 17</li>
+</ul>
+<h3 id="jab-2"><a class="header" href="#jab-2">Jab 2</a></h3>
+<p><ovhl><strong>Jab 2 (5AA)</strong></ovhl></p>
+<ul>
+<li>Cancellable into Tilts.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">6-8</td><td style="text-align: left">4</td><td style="text-align: left">361</td><td style="text-align: left">35</td><td style="text-align: left">0</td><td style="text-align: left">40</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 23</li>
+</ul>
+<h3 id="dash-attack"><a class="header" href="#dash-attack">Dash Attack</a></h3>
+<p><ovhl><strong>Dash Attack</strong></ovhl></p>
+<ul>
+<li>Animation borrowed from Cloud’s Down Tilt.</li>
+<li>The multihits deal 1 damage three times and link into the final hit.</li>
+<li>Yu’s left leg is intangible on frames 7-17.</li>
+<li>Only cancels into One More! and Supers.</li>
+<li>Note: If Yu has enough SP for an EX move, he can spend SP to cancel into EX Big Gamble by pressing Up Special during the Dash Attack. Final Hit 1 will be replaced by Final Hit 2 instead, and Yu goes into EX Big Gamble on frame 18.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">7-8</td><td style="text-align: left">Multihit (body)</td><td style="text-align: left">1</td><td style="text-align: left">0</td><td style="text-align: left">60</td><td style="text-align: left">10</td><td style="text-align: left">40</td></tr>
+<tr><td style="text-align: left">7-15</td><td style="text-align: left">Multihit (leg)</td><td style="text-align: left">1</td><td style="text-align: left">0</td><td style="text-align: left">40</td><td style="text-align: left">10</td><td style="text-align: left">40</td></tr>
+<tr><td style="text-align: left">16-17</td><td style="text-align: left">Final Hit 1</td><td style="text-align: left">6</td><td style="text-align: left">361</td><td style="text-align: left">60</td><td style="text-align: left">0</td><td style="text-align: left">70</td></tr>
+<tr><td style="text-align: left">16-17</td><td style="text-align: left">Final Hit 2 (into EX Big Gamble)</td><td style="text-align: left">4</td><td style="text-align: left">0</td><td style="text-align: left">40</td><td style="text-align: left">10</td><td style="text-align: left">40</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 35</li>
+</ul>
+<h3 id="forward-tilt"><a class="header" href="#forward-tilt">Forward Tilt</a></h3>
+<p><ovhl><strong>Forward Tilt (5B)</strong></ovhl></p>
+<ul>
+<li>Currently uses Lucina’s animation. Will have a new animation down the line.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">8-11</td><td style="text-align: left">11</td><td style="text-align: left">361</td><td style="text-align: left">42</td><td style="text-align: left">0</td><td style="text-align: left">74</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">8-11</td><td style="text-align: left">8</td><td style="text-align: left">361</td><td style="text-align: left">50</td><td style="text-align: left">0</td><td style="text-align: left">85</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 34 &gt; 31</li>
+</ul>
+<h3 id="up-tilt"><a class="header" href="#up-tilt">Up Tilt</a></h3>
+<p><ovhl><strong>Up Tilt (2B)</strong></ovhl></p>
+<ul>
+<li>Hit 1 links into hit 2.</li>
+<li>Both hits are jump-cancellable on hit.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">8-10</td><td style="text-align: left">Hit 1</td><td style="text-align: left">1.5</td><td style="text-align: left">100</td><td style="text-align: left">50</td><td style="text-align: left">40</td><td style="text-align: left">60</td></tr>
+<tr><td style="text-align: left">11-23</td><td style="text-align: left">Hit 2</td><td style="text-align: left">5.5</td><td style="text-align: left">75</td><td style="text-align: left">65</td><td style="text-align: left">0</td><td style="text-align: left">60</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 36</li>
+</ul>
+<h3 id="down-tilt"><a class="header" href="#down-tilt">Down Tilt</a></h3>
+<p><ovhl><strong>Down Tilt</strong></ovhl></p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">10-11</td><td style="text-align: left">6</td><td style="text-align: left">71</td><td style="text-align: left">57</td><td style="text-align: left">0</td><td style="text-align: left">44</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 26</li>
+</ul>
+<h2 id="smash-attacks"><a class="header" href="#smash-attacks">Smash Attacks</a></h2>
+<ul>
+<li>Smash Attacks only cancel into One More! and Supers.</li>
+</ul>
+<h3 id="forward-smash"><a class="header" href="#forward-smash">Forward Smash</a></h3>
+<p><ovhl><strong>Forward Smash</strong></ovhl></p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">13-14</td><td style="text-align: left">14</td><td style="text-align: left">361</td><td style="text-align: left">30</td><td style="text-align: left">0</td><td style="text-align: left">85</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 50</li>
+</ul>
+<h3 id="up-smash"><a class="header" href="#up-smash">Up Smash</a></h3>
+<p><ovhl><strong>Up Smash</strong></ovhl></p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">20-24</td><td style="text-align: left">17</td><td style="text-align: left">79</td><td style="text-align: left">42</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 66</li>
+</ul>
+<h3 id="down-smash"><a class="header" href="#down-smash">Down Smash</a></h3>
+<p><ovhl><strong>Down Smash</strong></ovhl></p>
+<ul>
+<li>Uses Lucina’s animation with adjusted timing.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">6-7</td><td style="text-align: left">Front</td><td style="text-align: left">9.5</td><td style="text-align: left">361</td><td style="text-align: left">55</td><td style="text-align: left">0</td><td style="text-align: left">88</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">21-23</td><td style="text-align: left">Back</td><td style="text-align: left">14</td><td style="text-align: left">361</td><td style="text-align: left">45</td><td style="text-align: left">0</td><td style="text-align: left">88</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">11-12</td><td style="text-align: left">Front</td><td style="text-align: left">12</td><td style="text-align: left">45</td><td style="text-align: left">55</td><td style="text-align: left">0</td><td style="text-align: left">88</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">22-24</td><td style="text-align: left">Back</td><td style="text-align: left">15.5</td><td style="text-align: left">45</td><td style="text-align: left">45</td><td style="text-align: left">0</td><td style="text-align: left">88</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 56 &gt; 51</li>
+</ul>
+<h2 id="aerials"><a class="header" href="#aerials">Aerials</a></h2>
+<ul>
+<li>Certain aerials can cancel into other aerials, like in P4AU.</li>
+<li>Only one of each aerial can be performed in a string.</li>
+<li>A string resets when Yu becomes normally actionable or until he leaves the “ATTACK_AIR” status.</li>
+<li><strong>All Aerials EXCEPT for Down Air</strong> can cancel into any other aerial on hit or block, and are also jump-cancellable on hit.</li>
+</ul>
+<h3 id="neutral-air"><a class="header" href="#neutral-air">Neutral Air</a></h3>
+<p><ovhl><strong>Neutral Air (j.5A)</strong></ovhl></p>
+<ul>
+<li>Autocancels before frame 4 and from frame 19.</li>
+<li>Special/Jump Cancellable on hit.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">7-8</td><td style="text-align: left">4.5</td><td style="text-align: left">51</td><td style="text-align: left">40</td><td style="text-align: left">0</td><td style="text-align: left">70</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 23</li>
+<li><strong>Landing Lag:</strong> 10</li>
+</ul>
+<h3 id="forward-air"><a class="header" href="#forward-air">Forward Air</a></h3>
+<p><ovhl><strong>Forward Air (j.5B)</strong></ovhl></p>
+<ul>
+<li>Hit 1 should link into Hit 2.</li>
+<li>Autocancels before frame 6.</li>
+<li>Special Cancellable on both hits, Jump Cancellable only on Hit 2.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">10-12</td><td style="text-align: left">Hit 1</td><td style="text-align: left">3</td><td style="text-align: left">367</td><td style="text-align: left">40</td><td style="text-align: left">10</td><td style="text-align: left">50</td></tr>
+<tr><td style="text-align: left">13-15</td><td style="text-align: left">Hit 2</td><td style="text-align: left">5</td><td style="text-align: left">75</td><td style="text-align: left">90</td><td style="text-align: left">0</td><td style="text-align: left">40</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 39</li>
+<li><strong>Landing Lag:</strong> 15</li>
+</ul>
+<h3 id="back-air"><a class="header" href="#back-air">Back Air</a></h3>
+<p><ovhl><strong>Back Air (j.2B)</strong></ovhl></p>
+<ul>
+<li>Hit 1 hits in front of Yu, launches forwards.</li>
+<li>Hit 2 hits behind Yu, launches backwards.</li>
+<li>Autocancels before frame 3.</li>
+<li>Special/Jump Cancellable on both hits.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">11-12</td><td style="text-align: left">Hit 1</td><td style="text-align: left">10</td><td style="text-align: left">361</td><td style="text-align: left">55</td><td style="text-align: left">0</td><td style="text-align: left">72</td></tr>
+<tr><td style="text-align: left">13-15</td><td style="text-align: left">Hit 2</td><td style="text-align: left">12</td><td style="text-align: left">361</td><td style="text-align: left">55</td><td style="text-align: left">0</td><td style="text-align: left">72</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 32</li>
+<li><strong>Landing Lag:</strong> 15</li>
+</ul>
+<h3 id="up-air"><a class="header" href="#up-air">Up Air</a></h3>
+<p><ovhl><strong>Up Air (5AAA)</strong></ovhl></p>
+<ul>
+<li>Hitbox follows the sword.</li>
+<li>Autocancels before frame 5 and from frame 35.</li>
+<li>Special/Jump Cancellable on hit.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">9-16</td><td style="text-align: left">7</td><td style="text-align: left">59</td><td style="text-align: left">40</td><td style="text-align: left">0</td><td style="text-align: left">48</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 38</li>
+<li><strong>Landing Lag:</strong> 12</li>
+</ul>
+<h3 id="down-air"><a class="header" href="#down-air">Down Air</a></h3>
+<p><ovhl><strong>Down Air (j.2A)</strong></ovhl></p>
+<ul>
+<li>Stops all momentum on frame 1.</li>
+<li>From frame 16, Yu is sent forwards and starts falling again.</li>
+<li>Autocancels from frame 60.</li>
+<li>Not Jump Cancellable, and cannot be canceled into another aerial.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">16-59</td><td style="text-align: left">10</td><td style="text-align: left">40</td><td style="text-align: left">60</td><td style="text-align: left">0</td><td style="text-align: left">30</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 75</li>
+<li><strong>Landing Lag:</strong> 10</li>
+</ul>
+<h2 id="specials"><a class="header" href="#specials">Specials</a></h2>
+<h3 id="neutral-special"><a class="header" href="#neutral-special">Neutral Special</a></h3>
+<p><ovhl><strong>Neutral Special / Heroic Bravery (236A/B)</strong></ovhl> <funny><strong>(EX)</strong></funny></p>
+<ul>
+<li>Causes Yu to dash forward. Holding Special causes Yu to dash further.</li>
+<li>Releasing the button transitions to a launching slash, which comes out on frame 6 after release.</li>
+<li>The EX Version slash is Frame 7, but paralyzes long enough to combo afterwards.</li>
+<li>Holding Special until the end of the dash causes Yu to perform the slash anyway.</li>
+<li>Using this in the air disables Heroic Bravery and Raging Lion until he touches the ground or grabs a ledge.</li>
+<li>The slash only cancels into One More! and Supers.</li>
+</ul>
+<p>Slash (frames counted from the start of the slash):</p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Version</th><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th><th style="text-align: left">Cancel Frame</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Normal</td><td style="text-align: left">6-8</td><td style="text-align: left">9</td><td style="text-align: left">361</td><td style="text-align: left">95</td><td style="text-align: left">0</td><td style="text-align: left">20</td><td style="text-align: left">49</td></tr>
+<tr><td style="text-align: left">EX (paralyzes)</td><td style="text-align: left">7-10</td><td style="text-align: left">9</td><td style="text-align: left">60</td><td style="text-align: left">30</td><td style="text-align: left">0</td><td style="text-align: left">80</td><td style="text-align: left">51</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<h3 id="side-special"><a class="header" href="#side-special">Side Special</a></h3>
+<p><ovhl><strong>Side Special / Raging Lion (214A/B)</strong></ovhl> <funny><strong>(EX)</strong></funny></p>
+<ul>
+<li>Leaps forward and performs a diving attack.</li>
+<li>The dive starts on frame 17, and its hitbox comes out on frame 20. The hitbox stays out until Yu lands.</li>
+<li>The EX version deals more damage and dives faster.</li>
+<li>Holding Special by frame 17 causes Yu to skip the attack, leaving him actionable on frame 23.</li>
+<li>Using this in the air disables Heroic Bravery and Raging Lion until he touches the ground or grabs a ledge.</li>
+<li>The dive only cancels into One More! and Supers.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Version</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Normal</td><td style="text-align: left">11</td><td style="text-align: left">361</td><td style="text-align: left">45</td><td style="text-align: left">0</td><td style="text-align: left">71</td></tr>
+<tr><td style="text-align: left">EX</td><td style="text-align: left">16</td><td style="text-align: left">361</td><td style="text-align: left">45</td><td style="text-align: left">0</td><td style="text-align: left">71</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li>On landing from the dive, Yu is actionable on frame 24 of the landing animation.</li>
+</ul>
+<h3 id="up-special"><a class="header" href="#up-special">Up Special</a></h3>
+<p><ovhl><strong>Up Special / Big Gamble (BD)</strong></ovhl> <funny><strong>(EX)</strong></funny></p>
+<ul>
+<li>An Invincible Uppercut, the Dragon Fist, the <strong>DP!!!</strong></li>
+<li>Normal Version: Upper-Body Invincible on frame 1 on the ground, on frame 3 in the air. Invincibility goes away on frame 10.</li>
+<li>EX Version: Fully Intangible on frame 1 on the ground and in the air. Intangibility goes away on frame 10.</li>
+<li>Both versions deal two hits. The second hit launches out.</li>
+<li>Only cancels into One More!.</li>
+</ul>
+<p>Grounded:</p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Version</th><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Normal</td><td style="text-align: left">10-11</td><td style="text-align: left">Hit 1</td><td style="text-align: left">3</td><td style="text-align: left">79</td><td style="text-align: left">0</td><td style="text-align: left">100</td><td style="text-align: left">100</td></tr>
+<tr><td style="text-align: left">Normal</td><td style="text-align: left">12-23</td><td style="text-align: left">Hit 2</td><td style="text-align: left">6</td><td style="text-align: left">40</td><td style="text-align: left">70</td><td style="text-align: left">0</td><td style="text-align: left">80</td></tr>
+<tr><td style="text-align: left">EX</td><td style="text-align: left">8-9</td><td style="text-align: left">Hit 1</td><td style="text-align: left">3</td><td style="text-align: left">79</td><td style="text-align: left">0</td><td style="text-align: left">100</td><td style="text-align: left">100</td></tr>
+<tr><td style="text-align: left">EX</td><td style="text-align: left">10-20</td><td style="text-align: left">Hit 2</td><td style="text-align: left">9</td><td style="text-align: left">40</td><td style="text-align: left">75</td><td style="text-align: left">0</td><td style="text-align: left">85</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<p>Aerial:</p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Version</th><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Normal</td><td style="text-align: left">10-11</td><td style="text-align: left">Hit 1</td><td style="text-align: left">3</td><td style="text-align: left">79</td><td style="text-align: left">0</td><td style="text-align: left">100</td><td style="text-align: left">100</td></tr>
+<tr><td style="text-align: left">Normal</td><td style="text-align: left">12-23</td><td style="text-align: left">Hit 2</td><td style="text-align: left">5</td><td style="text-align: left">40</td><td style="text-align: left">70</td><td style="text-align: left">0</td><td style="text-align: left">80</td></tr>
+<tr><td style="text-align: left">EX</td><td style="text-align: left">8-9</td><td style="text-align: left">Hit 1</td><td style="text-align: left">3</td><td style="text-align: left">79</td><td style="text-align: left">0</td><td style="text-align: left">100</td><td style="text-align: left">100</td></tr>
+<tr><td style="text-align: left">EX</td><td style="text-align: left">10-20</td><td style="text-align: left">Hit 2</td><td style="text-align: left">8</td><td style="text-align: left">40</td><td style="text-align: left">75</td><td style="text-align: left">0</td><td style="text-align: left">85</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<h3 id="down-special"><a class="header" href="#down-special">Down Special</a></h3>
+<p><ovhl><strong>Down Special: One More! Cancel</strong></ovhl></p>
+<ul>
+<li>Costs 25 SP to perform.</li>
+<li>Yu strikes a pose, slowing down nearby opponents on Frame 17.</li>
+<li>While in the pose, Yu can move slightly to the left or right to reposition himself.</li>
+<li>Grants full invincibility and Frame 1 slowdown if canceled into while landing a hit or having an attack blocked.</li>
+<li>The invincibility lasts from frame 1 to frame 32.</li>
+<li>The slowdown lasts 19 frames (20 frames for the Frame 1 version).</li>
+<li>Canceling into One More! from an attack also lets Yu use Heroic Bravery and Raging Lion in the air again.</li>
+<li><strong>Cancel Frame:</strong> 36</li>
+</ul>
+<h2 id="supers"><a class="header" href="#supers">Supers</a></h2>
+<h3 id="lightning-flash"><a class="header" href="#lightning-flash">Lightning Flash</a></h3>
+<p><ovhl><strong>Lightning Flash (236236A/B)</strong></ovhl></p>
+<ul>
+<li>Performed the same as Buster Wolf.</li>
+<li>Can only be performed on the ground.</li>
+<li>Costs 50 SP to perform.</li>
+<li>Yu dashes across the screen, dragging the opponent with him. He then performs a forward sword thrust, launching the opponent away.</li>
+<li>Can be One More! canceled.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Dash (rehits every 2 frames)</td><td style="text-align: left">0.5</td><td style="text-align: left">367</td><td style="text-align: left">0</td><td style="text-align: left">50</td><td style="text-align: left">140</td></tr>
+<tr><td style="text-align: left">Sword thrust</td><td style="text-align: left">13</td><td style="text-align: left">45</td><td style="text-align: left">60</td><td style="text-align: left">0</td><td style="text-align: left">60</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<h2 id="grabs-and-throws"><a class="header" href="#grabs-and-throws">Grabs and Throws</a></h2>
+<p><em>The changes to Grab, Dash Grab and Pivot Grab below are a universal system change. See <a href="../system/system.html#grabs">Grabs</a> in System Changes.</em></p>
+<h3 id="grab"><a class="header" href="#grab">Grab</a></h3>
+<ul>
+<li>The ground-only and air-only grab boxes are now a single ground-and-air grab box, using the larger of the two (size 3.3).</li>
+</ul>
+<h3 id="dash-grab"><a class="header" href="#dash-grab">Dash Grab</a></h3>
+<ul>
+<li>The ground-only and air-only grab boxes are now a single ground-and-air grab box, using the larger of the two (size 3).</li>
+<li>The grab box now starts further back (Z 4 &gt; 2).</li>
+</ul>
+<h3 id="pivot-grab"><a class="header" href="#pivot-grab">Pivot Grab</a></h3>
+<ul>
+<li>The ground-only and air-only grab boxes are now a single ground-and-air grab box, using the larger of the two (size 3.3).</li>
+</ul>
+<h3 id="down-throw"><a class="header" href="#down-throw">Down Throw</a></h3>
+<ul>
+<li><strong>Cancel Frame:</strong> 43 &gt; 38</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../characters/younglink.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../characters/zelda.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../characters/younglink.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../characters/zelda.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

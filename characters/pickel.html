@@ -1,0 +1,810 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Steve - The WuBor Patch Complete Changelog</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../style-e51a99ff.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "../searchindex-5fd417ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-7410a75d.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The WuBor Patch Complete Changelog</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="steve"><a class="header" href="#steve">Steve</a></h1>
+<p><em>Oops, looks like we forgot to remove Herobrine. Glad we caught that.</em></p>
+<h2 id="stats"><a class="header" href="#stats">Stats</a></h2>
+<ul>
+<li><strong>Air Dash Tier:</strong> Bad</li>
+<li><strong>Weight:</strong> 92 &gt; 90</li>
+<li><strong>Jump Squat:</strong> 3 &gt; 4 frames</li>
+<li><strong>Ground Friction:</strong> 0.095 &gt; 0.075</li>
+<li><strong>Run Speed:</strong> 1.45 &gt; 1.37</li>
+<li><strong>Run Acceleration (Base):</strong> 0.115 &gt; 0.105</li>
+</ul>
+<h2 id="system"><a class="header" href="#system">System</a></h2>
+<h3 id="starting-materials"><a class="header" href="#starting-materials">Starting Materials</a></h3>
+<ul>
+<li><nerf>Steve now starts with less resources. Values shown as (Steve/Kirby).</nerf>
+<ul>
+<li><nerf>Dirt-Tier (Dirt, Sand, etc): 36/4 &gt; 18/4</nerf></li>
+<li><nerf>Wood: 18/2 &gt; 0/0</nerf></li>
+<li>Stone: 0/0 (Unchanged)</li>
+<li><nerf>Iron: 3/1 &gt; 0/0</nerf></li>
+<li>Gold: 0/0 (Unchanged)</li>
+<li><nerf>Redstone: 2/0 &gt; 0/0</nerf></li>
+<li>Diamond: 0/0 (Unchanged)</li>
+</ul>
+</li>
+<li><buff>Steve now starts with <em>more</em> materials in Home Run Contest</buff>
+<ul>
+<li><buff>Gold: 1 &gt; 2</buff></li>
+<li><buff>Redstone: 1 &gt; 2</buff></li>
+<li><buff>Diamond: 1 &gt; 2</buff></li>
+</ul>
+</li>
+<li><strong>Maximum Gold held:</strong> 12 &gt; 8</li>
+<li><strong>Maximum Diamond held:</strong> 5 &gt; 4</li>
+</ul>
+<h3 id="crafting-table"><a class="header" href="#crafting-table">Crafting Table</a></h3>
+<ul>
+<li>No longer experiences hitlag.</li>
+</ul>
+<h3 id="fists"><a class="header" href="#fists">Fists</a></h3>
+<ul>
+<li><funny>They say Steve’s fist no longer has this… Ess Dee Eye modifier. Whatever that means.</funny></li>
+</ul>
+<h3 id="guard-cancel-attack"><a class="header" href="#guard-cancel-attack">Guard Cancel Attack</a></h3>
+<ul>
+<li>Uses the animation of Forward Smash.</li>
+<li>Damage depends on the sword Steve is holding.</li>
+<li>See <a href="../system/system.html#guard-cancels-new">Guard Cancels</a> in System Changes.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">10-12</td><td style="text-align: left">5</td><td style="text-align: left">361</td><td style="text-align: left">80</td><td style="text-align: left">0</td><td style="text-align: left">0</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">10-12</td><td style="text-align: left">6</td><td style="text-align: left">361</td><td style="text-align: left">80</td><td style="text-align: left">0</td><td style="text-align: left">0</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">10-12</td><td style="text-align: left">8</td><td style="text-align: left">361</td><td style="text-align: left">80</td><td style="text-align: left">0</td><td style="text-align: left">0</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">10-12</td><td style="text-align: left">10</td><td style="text-align: left">361</td><td style="text-align: left">80</td><td style="text-align: left">0</td><td style="text-align: left">0</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">10-12</td><td style="text-align: left">6</td><td style="text-align: left">361</td><td style="text-align: left">80</td><td style="text-align: left">0</td><td style="text-align: left">0</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">10-12</td><td style="text-align: left">12</td><td style="text-align: left">361</td><td style="text-align: left">80</td><td style="text-align: left">0</td><td style="text-align: left">0</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 56</li>
+</ul>
+<h2 id="normals"><a class="header" href="#normals">Normals</a></h2>
+<h3 id="jab--forward-tilt"><a class="header" href="#jab--forward-tilt">Jab / Forward Tilt</a></h3>
+<ul>
+<li><nerf>Damage reduced.</nerf> (Did you know that Jab, Forward Tilt, Neutral Air and short hop Forward/Back Air were all effectively the same move?)</li>
+<li>Angle and knockback values are unchanged.</li>
+<li>After the active frames, the animation now plays at 2x speed (2.25x with a Gold sword).</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">4-6</td><td style="text-align: left">2.72</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">4-6</td><td style="text-align: left">3.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">4-6</td><td style="text-align: left">3.74</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">4-6</td><td style="text-align: left">4.08</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">4-6</td><td style="text-align: left">3.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">4-6</td><td style="text-align: left">4.59</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">4-6</td><td style="text-align: left">2</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">4-6</td><td style="text-align: left">2.5</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">4-6</td><td style="text-align: left">3</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">4-6</td><td style="text-align: left">3.5</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">4-6</td><td style="text-align: left">2.5</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">4-6</td><td style="text-align: left">4</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<h3 id="dash-attack"><a class="header" href="#dash-attack">Dash Attack</a></h3>
+<ul>
+<li><nerf>Damage reduced when using a pickaxe.</nerf></li>
+<li>A Gold pickaxe no longer has higher knockback growth than the other pickaxes.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">Early</td><td style="text-align: left">8.32</td></tr>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">Late</td><td style="text-align: left">6.72</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">Early</td><td style="text-align: left">10.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">Late</td><td style="text-align: left">8.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">Early</td><td style="text-align: left">11.44</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">Late</td><td style="text-align: left">9.24</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">Early</td><td style="text-align: left">12.48</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">Late</td><td style="text-align: left">10.08</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">Early</td><td style="text-align: left">10.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">Late</td><td style="text-align: left">8.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">Early</td><td style="text-align: left">14.04</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">Late</td><td style="text-align: left">11.34</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">Early</td><td style="text-align: left">8.5</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">Late</td><td style="text-align: left">6.75</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">Early</td><td style="text-align: left">9.5</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">Late</td><td style="text-align: left">7.6</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">Early</td><td style="text-align: left">10.5</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">Late</td><td style="text-align: left">8.4</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">Early</td><td style="text-align: left">11.5</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">Late</td><td style="text-align: left">9.2</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">Early</td><td style="text-align: left">9.5</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">Late</td><td style="text-align: left">7.6</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">Early</td><td style="text-align: left">12.5</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">Late</td><td style="text-align: left">10</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<p>Rows without a tool name apply to every tool (and to the fist, where it has that hitbox) unless a tool-specific row is listed.</p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">8-10</td><td style="text-align: left">Early</td><td style="text-align: left">50</td><td style="text-align: left">68</td><td style="text-align: left">0</td><td style="text-align: left">66</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">11-13</td><td style="text-align: left">Late</td><td style="text-align: left">50</td><td style="text-align: left">66</td><td style="text-align: left">0</td><td style="text-align: left">58</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">8-10</td><td style="text-align: left">Early</td><td style="text-align: left">50</td><td style="text-align: left">68</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">11-13</td><td style="text-align: left">Late</td><td style="text-align: left">50</td><td style="text-align: left">66</td><td style="text-align: left">0</td><td style="text-align: left">66</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">8-10</td><td style="text-align: left">Early</td><td style="text-align: left">50</td><td style="text-align: left">68</td><td style="text-align: left">0</td><td style="text-align: left">66</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">11-13</td><td style="text-align: left">Late</td><td style="text-align: left">50</td><td style="text-align: left">66</td><td style="text-align: left">0</td><td style="text-align: left">58</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 32 (unchanged)</li>
+</ul>
+<h3 id="up-tilt"><a class="header" href="#up-tilt">Up Tilt</a></h3>
+<ul>
+<li><nerf>Damage reduced by 2. BKB slightly increased to keep the same knockback.</nerf></li>
+<li>Shieldstun multiplier when using an axe: 1 &gt; 0.85</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Damage</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">5.2</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">6.5</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">7.15</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">7.8</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">6.5</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">8.775</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">3.2</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">4.5</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">5.15</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">5.8</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">4.5</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">6.775</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<p>Rows without a tool name apply to every tool (and to the fist, where it has that hitbox) unless a tool-specific row is listed.</p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">6</td><td style="text-align: left">Early</td><td style="text-align: left">86</td><td style="text-align: left">42</td><td style="text-align: left">0</td><td style="text-align: left">78</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">7-12</td><td style="text-align: left">Late</td><td style="text-align: left">98</td><td style="text-align: left">38</td><td style="text-align: left">0</td><td style="text-align: left">74</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">6</td><td style="text-align: left">Early</td><td style="text-align: left">86</td><td style="text-align: left">45</td><td style="text-align: left">0</td><td style="text-align: left">78</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">7-12</td><td style="text-align: left">Late</td><td style="text-align: left">98</td><td style="text-align: left">41</td><td style="text-align: left">0</td><td style="text-align: left">74</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 19 (unchanged)</li>
+</ul>
+<h2 id="smash-attacks"><a class="header" href="#smash-attacks">Smash Attacks</a></h2>
+<h3 id="forward-smash"><a class="header" href="#forward-smash">Forward Smash</a></h3>
+<ul>
+<li><nerf>Damage reduced by 4.</nerf></li>
+<li>Angle and knockback values are unchanged.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">13-15</td><td style="text-align: left">12</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">13-15</td><td style="text-align: left">15</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">13-15</td><td style="text-align: left">16.5</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">13-15</td><td style="text-align: left">18</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">10-12</td><td style="text-align: left">15</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">13-15</td><td style="text-align: left">20.25</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">13-15</td><td style="text-align: left">8</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">13-15</td><td style="text-align: left">11</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">13-15</td><td style="text-align: left">12.5</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">13-15</td><td style="text-align: left">14</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">10-12</td><td style="text-align: left">11</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">13-15</td><td style="text-align: left">16.25</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 44 (36 with a Gold sword) (unchanged)</li>
+</ul>
+<h2 id="aerials"><a class="header" href="#aerials">Aerials</a></h2>
+<h3 id="neutral-air"><a class="header" href="#neutral-air">Neutral Air</a></h3>
+<ul>
+<li><nerf>Damage reduced.</nerf> Uses the same values as Jab / Forward Tilt.</li>
+<li>Angle and knockback values are unchanged.</li>
+<li>After the active frames, the animation now plays at 2x speed (2.25x with a Gold sword).</li>
+<li>The hitstun reduction on hit is now the same in the air as on the ground. In vanilla, hitting while Steve was airborne reduced the opponent’s hitstun by 2 more frames.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">4-6</td><td style="text-align: left">2.72</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">4-6</td><td style="text-align: left">3.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">4-6</td><td style="text-align: left">3.74</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">4-6</td><td style="text-align: left">4.08</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">4-6</td><td style="text-align: left">3.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">4-6</td><td style="text-align: left">4.59</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">4-6</td><td style="text-align: left">2</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">4-6</td><td style="text-align: left">2.5</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">4-6</td><td style="text-align: left">3</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">4-6</td><td style="text-align: left">3.5</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">4-6</td><td style="text-align: left">2.5</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">4-6</td><td style="text-align: left">4</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><nerf><strong>Landing Lag:</strong> 6 &gt; 10</nerf></li>
+</ul>
+<h3 id="forward-air"><a class="header" href="#forward-air">Forward Air</a></h3>
+<ul>
+<li><nerf>Damage reduced by around 2.5.</nerf></li>
+<li><nerf>No longer deals more damage on the late hit.</nerf></li>
+<li>The late hit no longer changes the knockback of the arm hitbox or of the pickaxe against grounded opponents.</li>
+<li>A Gold pickaxe no longer has higher knockback growth than the other pickaxes.</li>
+<li>The short hop version (sword swing) has the same damage changes as Jab / Forward Tilt.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">Early</td><td style="text-align: left">8.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">Late</td><td style="text-align: left">9.6</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">Early</td><td style="text-align: left">10.5</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">Late</td><td style="text-align: left">12</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">Early</td><td style="text-align: left">11.55</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">Late</td><td style="text-align: left">13.2</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">Early</td><td style="text-align: left">12.6</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">Late</td><td style="text-align: left">14.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">Early</td><td style="text-align: left">10.5</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">Late</td><td style="text-align: left">12</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">Early</td><td style="text-align: left">14.175</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">Late</td><td style="text-align: left">16.2</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">All</td><td style="text-align: left">6</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">All</td><td style="text-align: left">8</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">All</td><td style="text-align: left">9</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">All</td><td style="text-align: left">10.5</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">All</td><td style="text-align: left">8</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">All</td><td style="text-align: left">12</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<p>Rows without a tool name apply to every tool (and to the fist, where it has that hitbox) unless a tool-specific row is listed.</p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">8</td><td style="text-align: left">Arm (early)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">63</td></tr>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">9-11</td><td style="text-align: left">Arm (late)</td><td style="text-align: left">361</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">63</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">8-9</td><td style="text-align: left">Arm (early)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">63</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">8-9</td><td style="text-align: left">Pickaxe (early)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">69</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">9</td><td style="text-align: left">Pickaxe spike (airborne opponents)</td><td style="text-align: left">275</td><td style="text-align: left">25</td><td style="text-align: left">0</td><td style="text-align: left">58</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">10-12</td><td style="text-align: left">Arm (late)</td><td style="text-align: left">361</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">63</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">10-12</td><td style="text-align: left">Pickaxe (late, airborne opponents)</td><td style="text-align: left">275</td><td style="text-align: left">25</td><td style="text-align: left">0</td><td style="text-align: left">58</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">10-12</td><td style="text-align: left">Pickaxe (late, grounded opponents)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">67</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">9</td><td style="text-align: left">Pickaxe spike (airborne opponents)</td><td style="text-align: left">275</td><td style="text-align: left">25</td><td style="text-align: left">0</td><td style="text-align: left">67</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">8-9</td><td style="text-align: left">Arm (early)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">81</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">8-9</td><td style="text-align: left">Pickaxe (early)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">81</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">9</td><td style="text-align: left">Pickaxe spike (airborne opponents)</td><td style="text-align: left">275</td><td style="text-align: left">25</td><td style="text-align: left">0</td><td style="text-align: left">67</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">10-12</td><td style="text-align: left">Arm (late)</td><td style="text-align: left">361</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">79</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">10-12</td><td style="text-align: left">Pickaxe (late, airborne opponents)</td><td style="text-align: left">275</td><td style="text-align: left">25</td><td style="text-align: left">0</td><td style="text-align: left">68</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">10-12</td><td style="text-align: left">Pickaxe (late, grounded opponents)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">79</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">8-12</td><td style="text-align: left">Arm</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">63</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">8-12</td><td style="text-align: left">Arm</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">63</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">8-9</td><td style="text-align: left">Pickaxe (airborne opponents)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">69</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">8-12</td><td style="text-align: left">Pickaxe (grounded opponents)</td><td style="text-align: left">361</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">69</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">9</td><td style="text-align: left">Pickaxe spike (airborne opponents)</td><td style="text-align: left">275</td><td style="text-align: left">25</td><td style="text-align: left">0</td><td style="text-align: left">67</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">10-12</td><td style="text-align: left">Pickaxe (late, airborne opponents)</td><td style="text-align: left">275</td><td style="text-align: left">25</td><td style="text-align: left">0</td><td style="text-align: left">58</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 32 (unchanged)</li>
+<li><nerf><strong>Landing Lag:</strong> 12 &gt; 16</nerf></li>
+</ul>
+<h3 id="back-air"><a class="header" href="#back-air">Back Air</a></h3>
+<ul>
+<li><nerf>Damage reduced by around 3.</nerf></li>
+<li><nerf>No longer deals more damage on the late hit.</nerf></li>
+<li>The late hit no longer changes the knockback.</li>
+<li>A Gold pickaxe no longer has higher knockback growth than the other pickaxes.</li>
+<li>The short hop version (sword swing) has the same damage changes as Jab / Forward Tilt.</li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">Early</td><td style="text-align: left">9.2</td></tr>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">Late</td><td style="text-align: left">10.4</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">Early</td><td style="text-align: left">11.5</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">Late</td><td style="text-align: left">13</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">Early</td><td style="text-align: left">12.65</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">Late</td><td style="text-align: left">14.3</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">Early</td><td style="text-align: left">13.8</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">Late</td><td style="text-align: left">15.6</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">Early</td><td style="text-align: left">11.5</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">Late</td><td style="text-align: left">13</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">Early</td><td style="text-align: left">15.525</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">Late</td><td style="text-align: left">17.55</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">All</td><td style="text-align: left">6</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">All</td><td style="text-align: left">8.5</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">All</td><td style="text-align: left">9.75</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">All</td><td style="text-align: left">11</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">All</td><td style="text-align: left">8.5</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">All</td><td style="text-align: left">12.25</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<p>Rows without a tool name apply to every tool (and to the fist, where it has that hitbox) unless a tool-specific row is listed.</p>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Hitbox</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">12-13</td><td style="text-align: left">Arm (early)</td><td style="text-align: left">50</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">85</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">12-13</td><td style="text-align: left">Pickaxe (early)</td><td style="text-align: left">361</td><td style="text-align: left">51</td><td style="text-align: left">0</td><td style="text-align: left">85</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">14-16</td><td style="text-align: left">Arm (late)</td><td style="text-align: left">50</td><td style="text-align: left">52</td><td style="text-align: left">0</td><td style="text-align: left">79</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">14-16</td><td style="text-align: left">Pickaxe (late)</td><td style="text-align: left">361</td><td style="text-align: left">52</td><td style="text-align: left">0</td><td style="text-align: left">79</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">12-13</td><td style="text-align: left">Arm (early)</td><td style="text-align: left">50</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">99</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">12-13</td><td style="text-align: left">Pickaxe (early)</td><td style="text-align: left">361</td><td style="text-align: left">51</td><td style="text-align: left">0</td><td style="text-align: left">99</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">14-16</td><td style="text-align: left">Arm (late)</td><td style="text-align: left">50</td><td style="text-align: left">52</td><td style="text-align: left">0</td><td style="text-align: left">93</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">14-16</td><td style="text-align: left">Pickaxe (late)</td><td style="text-align: left">361</td><td style="text-align: left">52</td><td style="text-align: left">0</td><td style="text-align: left">93</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">12-16</td><td style="text-align: left">Arm</td><td style="text-align: left">50</td><td style="text-align: left">56</td><td style="text-align: left">0</td><td style="text-align: left">85</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">12-16</td><td style="text-align: left">Pickaxe</td><td style="text-align: left">361</td><td style="text-align: left">51</td><td style="text-align: left">0</td><td style="text-align: left">85</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 48 (unchanged)</li>
+<li><nerf><strong>Landing Lag:</strong> 12 &gt; 16</nerf></li>
+</ul>
+<h3 id="up-air"><a class="header" href="#up-air">Up Air</a></h3>
+<ul>
+<li><nerf>Damage reduced by 2. BKB slightly increased to keep the same knockback.</nerf></li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla (Fist)</td><td style="text-align: left">4-8</td><td style="text-align: left">5.2</td><td style="text-align: left">71</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">Vanilla (Wood)</td><td style="text-align: left">4-8</td><td style="text-align: left">6.5</td><td style="text-align: left">71</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">Vanilla (Stone)</td><td style="text-align: left">4-8</td><td style="text-align: left">7.15</td><td style="text-align: left">71</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">Vanilla (Iron)</td><td style="text-align: left">4-8</td><td style="text-align: left">7.8</td><td style="text-align: left">71</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">Vanilla (Gold)</td><td style="text-align: left">4-8</td><td style="text-align: left">6.5</td><td style="text-align: left">71</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">Vanilla (Diamond)</td><td style="text-align: left">4-8</td><td style="text-align: left">8.775</td><td style="text-align: left">71</td><td style="text-align: left">48</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">WuBor (Fist)</td><td style="text-align: left">4-8</td><td style="text-align: left">3.2</td><td style="text-align: left">71</td><td style="text-align: left">50</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">WuBor (Wood)</td><td style="text-align: left">4-8</td><td style="text-align: left">4.5</td><td style="text-align: left">71</td><td style="text-align: left">50</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">WuBor (Stone)</td><td style="text-align: left">4-8</td><td style="text-align: left">5.15</td><td style="text-align: left">71</td><td style="text-align: left">50</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">WuBor (Iron)</td><td style="text-align: left">4-8</td><td style="text-align: left">5.8</td><td style="text-align: left">71</td><td style="text-align: left">50</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">WuBor (Gold)</td><td style="text-align: left">4-8</td><td style="text-align: left">4.5</td><td style="text-align: left">71</td><td style="text-align: left">50</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+<tr><td style="text-align: left">WuBor (Diamond)</td><td style="text-align: left">4-8</td><td style="text-align: left">6.775</td><td style="text-align: left">71</td><td style="text-align: left">50</td><td style="text-align: left">0</td><td style="text-align: left">76</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<ul>
+<li><strong>Cancel Frame:</strong> 14 (unchanged)</li>
+<li><nerf><strong>Landing Lag:</strong> 10 &gt; 14</nerf></li>
+</ul>
+<h3 id="down-air"><a class="header" href="#down-air">Down Air</a></h3>
+<ul>
+<li><nerf>Startup increased (12 &gt; 16).</nerf></li>
+<li><ovhl>Added a small amount of upwards momentum at the start of the move so he doesn’t fall as far before spawning the Anvil.</ovhl></li>
+<li><nerf><strong>Landing Lag:</strong> 18 &gt; 22</nerf></li>
+</ul>
+<p>Anvil:</p>
+<ul>
+<li><nerf>Landing hitbox no longer deals additional shield damage.</nerf></li>
+<li><nerf>Hitbox no longer covers the top of the anvil.</nerf></li>
+<li><nerf>The hitboxes against grounded opponents now use the same angle as the ones against airborne opponents.</nerf></li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">Falling (airborne opponents)</td><td style="text-align: left">10</td><td style="text-align: left">58</td><td style="text-align: left">62</td><td style="text-align: left">0</td><td style="text-align: left">78</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">Falling (grounded opponents)</td><td style="text-align: left">10</td><td style="text-align: left">70</td><td style="text-align: left">62</td><td style="text-align: left">0</td><td style="text-align: left">78</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">Falling, Steve riding (airborne opponents)</td><td style="text-align: left">18</td><td style="text-align: left">58</td><td style="text-align: left">62</td><td style="text-align: left">0</td><td style="text-align: left">84</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">Falling, Steve riding (grounded opponents)</td><td style="text-align: left">18</td><td style="text-align: left">70</td><td style="text-align: left">62</td><td style="text-align: left">0</td><td style="text-align: left">84</td></tr>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">Landing (grounded opponents only)</td><td style="text-align: left">8</td><td style="text-align: left">70</td><td style="text-align: left">58</td><td style="text-align: left">0</td><td style="text-align: left">78</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">Falling</td><td style="text-align: left">10</td><td style="text-align: left">58</td><td style="text-align: left">62</td><td style="text-align: left">0</td><td style="text-align: left">78</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">Falling, Steve riding</td><td style="text-align: left">18</td><td style="text-align: left">58</td><td style="text-align: left">62</td><td style="text-align: left">0</td><td style="text-align: left">84</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">Landing (grounded opponents only)</td><td style="text-align: left">8</td><td style="text-align: left">58</td><td style="text-align: left">58</td><td style="text-align: left">0</td><td style="text-align: left">78</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<h3 id="down-air-no-anvil"><a class="header" href="#down-air-no-anvil">Down Air (No Anvil)</a></h3>
+<ul>
+<li><ovhl>No longer stops Steve’s momentum.</ovhl></li>
+<li><ovhl>Now has a hitbox that has the same properties of N.Air (Punch).</ovhl></li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Active Frames</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">10-11</td><td style="text-align: left">2</td><td style="text-align: left">60</td><td style="text-align: left">72</td><td style="text-align: left">0</td><td style="text-align: left">50</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<h2 id="specials"><a class="header" href="#specials">Specials</a></h2>
+<h3 id="neutral-special-mine"><a class="header" href="#neutral-special-mine">Neutral Special (Mine)</a></h3>
+<ul>
+<li><nerf>All stages now use the “Generic” mining pattern (used on the Training Mode stage and Battlefield).</nerf></li>
+<li>Steve now always mines with his pickaxe, regardless of the terrain he is standing on.</li>
+<li><ovhl>Steve can only mine materials that his pickaxe is capable of mining, similarly to Minecraft. If Steve is about to mine a material that his tool cannot mine, he will gain the highest tier material that tool is capable of mining. The material bolded is the highest-tier material for that mining tool.</ovhl>
+<ul>
+<li><ovhl>Fists: Dirt-Tier and <strong>Wood</strong></ovhl></li>
+<li><ovhl>Wood: Dirt-Tier, Wood, and <strong>Stone</strong></ovhl></li>
+<li><ovhl>Stone: Dirt-Tier, Wood, Stone, and <strong>Iron</strong></ovhl></li>
+<li><ovhl>Iron/Gold/Diamond: <strong>Everything</strong></ovhl></li>
+</ul>
+</li>
+<li><strong>Gold gained per mine:</strong> 4 &gt; 2</li>
+<li><strong>Redstone gained per mine:</strong> 3 &gt; 2</li>
+</ul>
+<h3 id="neutral-special-craft"><a class="header" href="#neutral-special-craft">Neutral Special (Craft)</a></h3>
+<ul>
+<li><ovhl>The crafting table no longer automatically respawns.</ovhl></li>
+<li><nerf>The amount of materials needed to create a crafting table has been adjusted.</nerf>
+<ul>
+<li><nerf>Wood: 2 &gt; 4</nerf></li>
+<li><nerf>Stone: 4 (Unchanged)</nerf></li>
+<li><nerf>Iron: 1 &gt; 2</nerf></li>
+</ul>
+</li>
+<li><ovhl>The amount of materials needed to craft tools has been adjusted. Values shown as (craft/repair) cost.</ovhl>
+<ul>
+<li><nerf>Wood: 2/1 &gt; 4/2</nerf></li>
+<li><nerf>Stone: 1/1 &gt; 4/2</nerf></li>
+<li>Iron: 4/2 (Unchanged)</li>
+<li><buff>Gold: 4/4 &gt; 2/2</buff></li>
+<li><nerf>Diamond: 1/1 &gt; 2/2</nerf></li>
+</ul>
+</li>
+</ul>
+<h3 id="neutral-special-place-block"><a class="header" href="#neutral-special-place-block">Neutral Special (Place Block)</a></h3>
+<ul>
+<li>Increased the placed block’s hurtbox size (4.8u &gt; 6u).</li>
+</ul>
+<h3 id="side-special"><a class="header" href="#side-special">Side Special</a></h3>
+<ul>
+<li><nerf>Four frames of startup added to the Minecart (18 &gt; 22).</nerf></li>
+<li><ovhl>Knockback adjusted to allow for the opponent to fall into the Minecart’s command grab if Steve jumps out as it hits.</ovhl></li>
+<li>The empty Minecart’s command grab now also checks for airborne opponents right after Steve jumps out, before switching to grounded opponents only.</li>
+<li><nerf>Minecart command grab base duration reduced (60 &gt; 30).</nerf></li>
+</ul>
+<datatable>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"></th><th style="text-align: left">Hitbox</th><th style="text-align: left">Damage</th><th style="text-align: left">Angle</th><th style="text-align: left">BKB</th><th style="text-align: left">FKB</th><th style="text-align: left">KBG</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Vanilla</td><td style="text-align: left">Minecart (Steve riding)</td><td style="text-align: left">9.5</td><td style="text-align: left">43</td><td style="text-align: left">60</td><td style="text-align: left">0</td><td style="text-align: left">74</td></tr>
+<tr><td style="text-align: left">WuBor</td><td style="text-align: left">Minecart (Steve riding)</td><td style="text-align: left">9.5</td><td style="text-align: left">40</td><td style="text-align: left">45</td><td style="text-align: left">0</td><td style="text-align: left">45</td></tr>
+</tbody>
+</table>
+</div>
+</datatable>
+<h3 id="up-special"><a class="header" href="#up-special">Up Special</a></h3>
+<ul>
+<li>During the rocket boost, Steve can no longer grab ledges behind him.</li>
+<li>While gliding, Steve can now only grab ledges while he is descending, but can grab them from either side.</li>
+</ul>
+<h3 id="down-special"><a class="header" href="#down-special">Down Special</a></h3>
+<ul>
+<li><nerf><strong>TNT:</strong> Friendly fire is enabled from the first hitbox.</nerf></li>
+</ul>
+<h2 id="grabs-and-throws"><a class="header" href="#grabs-and-throws">Grabs and Throws</a></h2>
+<p><em>The changes to Grab, Dash Grab and Pivot Grab below are a universal system change. See <a href="../system/system.html#grabs">Grabs</a> in System Changes.</em></p>
+<h3 id="grab"><a class="header" href="#grab">Grab</a></h3>
+<ul>
+<li>The close-range ground-only and air-only grab boxes are now a single ground-and-air grab box, using the larger of the two (size 3.6).</li>
+<li>The grab box on the fishing rod’s hook is unchanged.</li>
+</ul>
+<h3 id="dash-grab"><a class="header" href="#dash-grab">Dash Grab</a></h3>
+<ul>
+<li>The close-range ground-only and air-only grab boxes are now a single ground-and-air grab box, using the larger of the two (size 3.6).</li>
+<li>The grab box on the fishing rod’s hook is unchanged.</li>
+</ul>
+<h3 id="pivot-grab"><a class="header" href="#pivot-grab">Pivot Grab</a></h3>
+<ul>
+<li>The close-range ground-only and air-only grab boxes are now a single ground-and-air grab box, using the larger of the two (size 3.6).</li>
+<li>The grab box on the fishing rod’s hook is unchanged.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../characters/trail.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../characters/dolly.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../characters/trail.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../characters/dolly.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

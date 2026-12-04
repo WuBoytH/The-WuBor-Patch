@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-5fd417ca.js";
+            window.path_to_searchindex_js = "searchindex-1f29a7c2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7410a75d.js"></script>
@@ -194,7 +194,7 @@
 <h2 id="input-buffer"><a class="header" href="#input-buffer">Input Buffer</a></h2>
 <p>Hold Buffer is now limited to up to 24 frames.</p>
 <p>Spotdodges and Rolls now must have both the Shield button pressed and the stick in the proper position to be considered held for Hold Buffer.</p>
-<p>Lowered Tap Buffer from 9 frames to 6.</p>
+<p>Lowered Tap Buffer from 9 frames to 4.</p>
 <p>Inputs now persist on their current buffer state until the end of hitlag. This used to be exclusive to command inputs.</p>
 <h2 id="c-stick"><a class="header" href="#c-stick">C-Stick</a></h2>
 <p>Removes C-Stick drift.</p>
@@ -220,7 +220,7 @@
 <h2 id="stale-moves"><a class="header" href="#stale-moves">Stale Moves</a></h2>
 <p>Removed</p>
 <h2 id="respawning"><a class="header" href="#respawning">Respawning</a></h2>
-<p>Your character now starts lying down, then they get up as the platform stops moving. This was actually how Smash 64 worked, but has since been removed.</p>
+<p>Your character now starts lying down, then they get up as the platform stops moving. This was how Smash 64 worked, but has since been removed.</p>
 <p>You can also now Taunt while on the platform.</p>
 <ul>
 <li>Due to… surprising complexity, Sora’s Up Taunt will not produce any effects.</li>
@@ -250,12 +250,11 @@
 <p>Grounded Dash speeds have been slowed down by roughly 1/11 of their original value for most characters, undoing a global change made from Smash 4 to Ultimate that increased every character’s dash and run speeds by 1.1x. Run speeds have been slowed down by roughly 1/16. A few characters are exceptions in either direction; see each character’s page.</p>
 <p>In addition, character traction was reduced for nearly every character, typically by a little over a quarter.</p>
 <h2 id="dashing"><a class="header" href="#dashing">Dashing</a></h2>
-<p>The instant dashback window was reduced from 1 - 6 to 1 - 5.</p>
-<p>Fox Trot, Back Dash, and Attack can be performed as early as frame 6.</p>
+<p>You can now dash back on any frame of dash.</p>
+<p>Fox Trot and Attack can be performed as early as frame 6.</p>
 <p>Dash speed now uses your full dash speed when dashing back and forth instead of cutting it based on your current speed.</p>
 <p>Dash smoke and sound effects now play on frame 1.</p>
-<p>Turn Dash is removed. All instances of Turn Dash are now replaced by a regular Dash.</p>
-<p>When attempting to perform a Turn Dash, you will now enter Turn for a frame before beginning your dash backwards. This matches behavior in previous Smash games, and enables pivoting.</p>
+<p>Turn Dash is removed. When attempting to perform a Turn Dash, you will now enter Turn for a frame before beginning your dash backwards. This matches behavior in previous Smash games, and enables pivoting.</p>
 <ul>
 <li>Ryu, Ken, Terry, and Kazuya will enter Back Walk for a frame before entering Back Dash, matching the above behavior.</li>
 </ul>
@@ -288,6 +287,7 @@
 <li>Parrying is now input by pressing Shield, not by releasing it.
 <ul>
 <li>Parrying can only be buffered for 5 frames, otherwise Parry won’t happen at all.</li>
+<li>Shield must have been released for at least 20 frames for a Parry attempt to be valid.</li>
 </ul>
 </li>
 <li>Shield pushback while parrying is now always 0.</li>
@@ -367,11 +367,10 @@
 <p>While in Shield Break, fighters are still considered in Burnout, but their shield health is restored to 100%. Burnout will end once the fighter leaves the Shield Break animation and is no longer in hitstun.</p>
 <h2 id="parry"><a class="header" href="#parry">Parry</a></h2>
 <p>Parry is now actionable immediately after hitstop.</p>
-<p>Parry now requires a new Shield press when performed consecutively. Shield must have been released for at least 21 frames before that press.</p>
+<p>Parry grants 6 frames of global intangibility.</p>
+<p>Parry now requires a new Shield press when performed consecutively. Chaining parries together ignores the 20 frame release window that Parry usually requires to be valid.</p>
 <p>Parry no longer gives an additional 3 frames of advantage to the defender.</p>
 <p>Parry now regenerates 20% of your shield health.</p>
-<p>Parry is now only intangible for the first 2 frames of the animation (not including hitlag).</p>
-<p>If Parry is canceled into an action before the intangibility runs out, that action is granted 6 frames of intangibility.</p>
 <h2 id="dodges"><a class="header" href="#dodges">Dodges</a></h2>
 <p>Removes Dodge Staling.</p>
 <p>Dodge framedata has been universalized:</p>

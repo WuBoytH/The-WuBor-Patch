@@ -198,7 +198,7 @@ younglink = { path = "fighters/younglink" }
 zelda = { path = "fighters/zelda" }
 
 [package]
-version = "0.18.2"
+version = "0.18.3"
 name = "wubor"
 authors.workspace = true
 edition.workspace = true

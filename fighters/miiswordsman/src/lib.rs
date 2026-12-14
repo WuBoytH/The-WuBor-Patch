@@ -18,10 +18,14 @@ mod acmd;
 // mod status;
 mod frame;
 
+mod wave;
+
 pub fn install() {
     let agent = &mut Agent::new("miiswordsman");
     acmd::install(agent);
     // status::install(agent);
     frame::install(agent);
     agent.install();
+
+    wave::install();
 }

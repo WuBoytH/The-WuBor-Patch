@@ -223,22 +223,6 @@ unsafe extern "C" fn expression_attack13(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn effect_attack100start(agent: &mut L2CAgentBase) {
-    if macros::is_excute(agent) {
-        macros::LANDING_EFFECT(agent, Hash40::new("sys_atk_smoke"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, false);
-    }
-}
-
-unsafe extern "C" fn sound_attack100start(agent: &mut L2CAgentBase) {
-    if macros::is_excute(agent) {
-        macros::PLAY_SE(agent, Hash40::new("se_metaknight_special_s03"));
-    }
-    frame(agent.lua_state_agent, 6.0);
-    if macros::is_excute(agent) {
-        macros::PLAY_STATUS(agent, Hash40::new("vc_metaknight_attack100"));
-    }
-}
-
 unsafe extern "C" fn game_attack100(agent: &mut L2CAgentBase) {
     loop {
         frame(agent.lua_state_agent, 1.0);
@@ -338,6 +322,22 @@ unsafe extern "C" fn expression_attack100end(agent: &mut L2CAgentBase) {
             false,
             *BATTLE_OBJECT_ID_INVALID as u32
         );
+    }
+}
+
+unsafe extern "C" fn effect_attack100start(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::LANDING_EFFECT(agent, Hash40::new("sys_atk_smoke"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, false);
+    }
+}
+
+unsafe extern "C" fn sound_attack100start(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_metaknight_special_s03"));
+    }
+    frame(agent.lua_state_agent, 6.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_STATUS(agent, Hash40::new("vc_metaknight_attack100"));
     }
 }
 
@@ -589,15 +589,17 @@ pub fn install(agent: &mut Agent) {
     agent.acmd("sound_attack13", sound_attack13, Priority::Low);
     agent.acmd("expression_attack13", expression_attack13, Priority::Low);
 
-    agent.acmd("effect_attack100start", effect_attack100start, Priority::Low);
-    agent.acmd("sound_attack100start", sound_attack100start, Priority::Low);
-
     agent.acmd("game_attack100", game_attack100, Priority::Low);
+
+    agent.acmd("game_attack100sub", game_attack100_internal, Priority::Low);
 
     agent.acmd("game_attack100end", game_attack100end, Priority::Low);
     agent.acmd("effect_attack100end", effect_attack100end, Priority::Low);
     agent.acmd("sound_attack100end", sound_attack100end, Priority::Low);
     agent.acmd("expression_attack100end", expression_attack100end, Priority::Low);
+
+    agent.acmd("effect_attack100start", effect_attack100start, Priority::Low);
+    agent.acmd("sound_attack100start", sound_attack100start, Priority::Low);
 
     agent.acmd("game_attackdash", game_attackdash, Priority::Low);
 

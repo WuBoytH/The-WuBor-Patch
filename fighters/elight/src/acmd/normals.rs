@@ -127,6 +127,34 @@ unsafe extern "C" fn game_attack13(agent: &mut L2CAgentBase) {
     macros::FT_MOTION_RATE(agent, 1.0);
 }
 
+unsafe extern "C" fn game_attack100(agent: &mut L2CAgentBase) {
+    loop {
+        frame(agent.lua_state_agent, 2.0);
+        game_attack100_inner(agent);
+        frame(agent.lua_state_agent, 6.0);
+        game_attack100_inner(agent);
+        frame(agent.lua_state_agent, 10.0);
+        game_attack100_inner(agent);
+        frame(agent.lua_state_agent, 14.0);
+        game_attack100_inner(agent);
+        macros::wait_loop_clear(agent);
+    }
+}
+
+#[inline(always)]
+unsafe extern "C" fn game_attack100_inner(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 0.4, 361, 20, 0, 10, 6.0, 0.0, 7.0, 10.0, Some(0.0), Some(7.0), Some(15.0), 0.5, 0.7, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_POS, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_magic"), *ATTACK_SOUND_LEVEL_M, *COLLISION_SOUND_ATTR_MAGIC, *ATTACK_REGION_MAGIC);
+        AttackModule::set_add_reaction_frame(agent.module_accessor, 0, 4.0, false);
+        macros::ATK_SET_SHIELD_SETOFF_MUL_arg3(agent, 0, 1, 8.0);
+    }
+    wait(agent.lua_state_agent, 1.0);
+    if macros::is_excute(agent) {
+        AttackModule::clear_all(agent.module_accessor);
+        WorkModule::on_flag(agent.module_accessor, *FIGHTER_STATUS_ATTACK_FLAG_100_CONTINUE_CHECK);
+    }
+}
+
 unsafe extern "C" fn game_attack100end(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 6.0);
     if macros::is_excute(agent) {
@@ -361,6 +389,10 @@ pub fn install(agent: &mut Agent) {
     agent.acmd("game_attack12", game_attack12, Priority::Low);
 
     agent.acmd("game_attack13", game_attack13, Priority::Low);
+
+    agent.acmd("game_attack100", game_attack100, Priority::Low);
+
+    agent.acmd("game_attack100sub", game_attack100_inner, Priority::Low);
 
     agent.acmd("game_attack100end", game_attack100end, Priority::Low);
 

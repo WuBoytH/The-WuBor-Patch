@@ -1,16 +1,16 @@
 use super::*;
 
-unsafe extern "C" fn falco_appeal_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    let ret = fighter.status_Appeal();
-    if MotionModule::motion_kind(fighter.module_accessor) == hash40("appeal_lw_l")
-    || MotionModule::motion_kind(fighter.module_accessor) == hash40("appeal_lw_r") {
-        VarModule::on_flag(fighter.module_accessor, vars::falco::instance::flag::KAA);
-    }
-    else {
-        VarModule::off_flag(fighter.module_accessor, vars::falco::instance::flag::KAA);
-    }
-    ret
-}
+// unsafe extern "C" fn falco_appeal_main(fighter: &mut L2CFighterCommon) -> L2CValue {
+//     let ret = fighter.status_Appeal();
+//     if MotionModule::motion_kind(fighter.module_accessor) == hash40("appeal_lw_l")
+//     || MotionModule::motion_kind(fighter.module_accessor) == hash40("appeal_lw_r") {
+//         VarModule::on_flag(fighter.module_accessor, vars::falco::instance::flag::KAA);
+//     }
+//     else {
+//         VarModule::off_flag(fighter.module_accessor, vars::falco::instance::flag::KAA);
+//     }
+//     ret
+// }
 
 unsafe extern "C" fn falco_appeal_end(fighter: &mut L2CFighterCommon) -> L2CValue {
     if fighter.global_table[STATUS_KIND].get_i32() != *FIGHTER_STATUS_KIND_ATTACK_LW4_START {
@@ -20,6 +20,6 @@ unsafe extern "C" fn falco_appeal_end(fighter: &mut L2CFighterCommon) -> L2CValu
 }
 
 pub fn install(agent: &mut Agent) {
-    agent.status(Main, *FIGHTER_STATUS_KIND_APPEAL, falco_appeal_main);
+    // agent.status(Main, *FIGHTER_STATUS_KIND_APPEAL, falco_appeal_main);
     agent.status(End, *FIGHTER_STATUS_KIND_APPEAL, falco_appeal_end);
 }

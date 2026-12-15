@@ -34,6 +34,49 @@ unsafe fn set_parry_hitlag(ctx: &mut skyline::hooks::InlineCtx) {
     ctx.registers[26].set_w(parry_hitlag);
 }
 
+/// The amount of hitlag both fighters take when their attacks clash.
+const CLASH_HITLAG_FRAME : u32 = 18;
+
+// Forces clash hitlag to be a constant value
+#[skyline::hook(offset = offsets::system::engine::SET_CLASH_HITLAG, inline)]
+unsafe fn set_clash_hitlag(ctx: &mut skyline::hooks::InlineCtx) {
+    let fighter = ctx.registers[21].x() as *mut Fighter;
+    let module_accessor = (*fighter).battle_object.module_accessor;
+    VarModule::on_flag(module_accessor, vars::fighter::status::flag::CLASH);
+    ctx.registers[0].set_w(CLASH_HITLAG_FRAME);
+}
+
+#[skyline::hook(offset = offsets::system::engine::CLASH_POWER_DIFF_CHECK, inline)]
+unsafe fn clash_power_diff_check(ctx: &mut skyline::hooks::InlineCtx) {
+    let attack_module = ctx.registers[22].x() as *const u64;
+    let opponent_attack_module = ctx.registers[23].x() as *const u64;
+    let module_accessor = *attack_module.add(1) as *mut BattleObjectModuleAccessor;
+    let opponent_module_accessor = *opponent_attack_module.add(1) as *mut BattleObjectModuleAccessor;
+    if utility::get_category(&mut *module_accessor) != *BATTLE_OBJECT_CATEGORY_FIGHTER
+    || utility::get_category(&mut *opponent_module_accessor) != *BATTLE_OBJECT_CATEGORY_FIGHTER {
+        return;
+    }
+    let power = ctx.registers_f[9].s();
+    let power_diff = ctx.registers_f[10].s();
+    let opponent_power = ctx.registers_f[11].s();
+    if opponent_power - power_diff >= power {
+        // Passes the vanilla check, which then discards this collision without a clash.
+        ctx.registers_f[0].set_s(opponent_power);
+    }
+}
+
+// Lets a fighter's hitboxes clash with attacks from any situation, so aerials can clash.
+// Vanilla marks each hitbox with its owner's situation and only accepts clashes from grounded ones.
+// Runs right after the vanilla mask is chosen, w12 holds the accepted situations (bits 29-31).
+#[skyline::hook(offset = offsets::system::engine::CLASH_SITUATION_MASK, inline)]
+unsafe fn clash_situation_mask(ctx: &mut skyline::hooks::InlineCtx) {
+    let attack_module = ctx.registers[20].x() as *const u64;
+    let module_accessor = *attack_module.add(1) as *mut BattleObjectModuleAccessor;
+    if utility::get_category(&mut *module_accessor) == *BATTLE_OBJECT_CATEGORY_FIGHTER {
+        ctx.registers[12].set_w(0xe0000000);
+    }
+}
+
 #[skyline::hook(offset = offsets::system::engine::REVERSE_TRUMP_LOGIC, inline)]
 unsafe extern "C" fn reverse_trump_logic(ctx: &mut skyline::hooks::InlineCtx) {
     let object = ctx.registers[23].x() as *mut BattleObject;
@@ -584,6 +627,14 @@ pub fn install() {
         // Changes the >= check to > when reducing shield health to exactly 0.0
         let _ = skyline::patching::Patch::in_text(offsets::system::engine::SHIELD_HEALTH_ZERO_CHECK_PATCH).data(0x54000A4C_u32);
 
+        // Replaces the clash rebound with a fixed amount of hitlag
+        // Forces the rebound check to run no matter the situation kind
+        let _ = skyline::patching::Patch::in_text(0x6279b8).data(0x14000041_u32);
+        // Stubs the vanilla clash hitlag calculation
+        let _ = skyline::patching::Patch::in_text(offsets::system::engine::CLASH_HITLAG_CALC_PATCH).nop();
+        // Skips setting the rebound work values and changing to REBOUND_STOP
+        let _ = skyline::patching::Patch::in_text(offsets::system::engine::CLASH_REBOUND_STATUS_PATCH).data(0x1400001C_u32);
+
         // Disables getting airdodge back on hit
         let _ = skyline::patching::Patch::in_text(offsets::system::engine::AIRDODGE_ON_HIT_PATCH).nop();
 
@@ -599,6 +650,9 @@ pub fn install() {
             change_elec_hitlag_for_attacker,
             // autoturn_handler,
             set_parry_hitlag,
+            set_clash_hitlag,
+            clash_power_diff_check,
+            clash_situation_mask,
             reverse_trump_logic,
             force_reflect_full_lifetime,
             shield_break_lr_set,

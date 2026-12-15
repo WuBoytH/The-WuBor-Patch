@@ -81,6 +81,7 @@ pub mod fighter {
             pub const IS_DASH_CANCEL : i32 = 0x1005;
             pub const FORCE_ESCAPE_AIR_SLIDE_IN_STATUS : i32 = 0x1006;
             pub const SKIP_HITLAG_BUFFER_CHECK : i32 = 0x1007;
+            pub const CLASH : i32 = 0x1008;
         }
         pub mod int {
             pub const ENABLED_AERIALS : i32 = 0x1000;

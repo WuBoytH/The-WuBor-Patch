@@ -524,6 +524,10 @@ pub mod system {
         pub static mut CLASH_REBOUND_STATUS_PATCH : usize = 0x6284f4;
         /// Lets fighter hitboxes clash with attacks from any situation (in `AttackModule::SetAttack`).
         pub static mut CLASH_SITUATION_MASK : usize = 0x3dc3a8;
+        /// Pointer to the common battle param accessor, used to read `rebound_power_diff`.
+        pub static mut COMMON_PARAM_ACCESSOR : usize = 0x52b8540;
+        /// Start of `CollisionLogManager::collide`.
+        pub static mut COLLISION_LOG_MANAGER_COLLIDE : usize = 0x3e8170;
         /// Also nopped to remove the vanilla ledge trump check.
         pub static mut REVERSE_TRUMP_LOGIC : usize = 0x617aa4;
         pub static mut FORCE_REFLECT_FULL_LIFETIME : usize = 0x33be338;

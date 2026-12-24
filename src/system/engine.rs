@@ -65,15 +65,87 @@ unsafe fn clash_power_diff_check(ctx: &mut skyline::hooks::InlineCtx) {
     }
 }
 
-// Lets a fighter's hitboxes clash with attacks from any situation, so aerials can clash.
-// Vanilla marks each hitbox with its owner's situation and only accepts clashes from grounded ones.
-// Runs right after the vanilla mask is chosen, w12 holds the accepted situations (bits 29-31).
+/// Reads the common `rebound_power_diff` param the same way the vanilla rebound check does.
+unsafe fn get_rebound_power_diff() -> f32 {
+    #[repr(C)]
+    struct ParamRef(*const u64, u64);
+    let text = skyline::hooks::getRegionAddress(skyline::hooks::Region::Text) as usize;
+    let accessor = **((text + offsets::system::engine::COMMON_PARAM_ACCESSOR) as *const *const *const *const u64);
+    let get_param : extern "C" fn(*const *const u64, u64) -> ParamRef = std::mem::transmute(*(*accessor).add(0x10 / 8));
+    let param = get_param(accessor, 0x124c658c8c);
+    let get_float : extern "C" fn(*const ParamRef) -> f32 = std::mem::transmute(*param.0.add(0x38 / 8));
+    get_float(&param)
+}
+
+/// The power of a hitbox as the vanilla rebound check calculates it.
+unsafe fn get_clash_power(module_accessor: *mut BattleObjectModuleAccessor, id: u32) -> f32 {
+    let attack_module = *((module_accessor as *const u8).add(0xa0) as *const *const *const u64);
+    let vtable = *attack_module;
+    let get_power : extern "C" fn(*const *const u64, u32, bool, f32, bool) -> f32 = std::mem::transmute(*vtable.add(0x158 / 8));
+    let get_power_up : extern "C" fn(*const *const u64) -> f32 = std::mem::transmute(*vtable.add(0x458 / 8));
+    let get_customize_ratio : extern "C" fn(*const *const u64) -> f32 = std::mem::transmute(*vtable.add(0x298 / 8));
+    get_power(attack_module, id, false, 1.0, false) * get_power_up(attack_module) * get_customize_ratio(attack_module)
+}
+
+// Fighters whose attack lost a priority check this frame, as (loser id, winner id).
+static mut CLASH_LOSERS : Vec<(u32, u32)> = Vec::new();
+
+// The collision pass runs once per frame, checking hitbox against hitbox before hitbox against hurtbox.
+#[skyline::hook(offset = offsets::system::engine::COLLISION_LOG_MANAGER_COLLIDE, inline)]
+unsafe fn clash_losers_clear(_ctx: &mut skyline::hooks::InlineCtx) {
+    (*std::ptr::addr_of_mut!(CLASH_LOSERS)).clear();
+}
+
+// Runs for every collision a fighter's hitbox is about to register, returning false discards it.
+// When two fighters' hitboxes overlap but one out-prioritizes the other, the clash is never registered,
+// so the stronger attack can still hit on that same frame instead of losing it to a discarded clash.
+// The weaker attack is then stopped from hitting the winner for the rest of that frame, so it can't trade.
+unsafe extern "C" fn clash_collision_check(
+    object: *const u8,
+    opponent_object: *const u8,
+    collision: *const u32,
+    opponent_collision: *const u32,
+    id: u32,
+    opponent_id: u32
+) -> bool {
+    // The low bits of the collision flags are the collision type, 1 is an attack.
+    if *collision.add(2) & 0x7f != 1 {
+        return true;
+    }
+    let object_id = *(object.add(0x28) as *const u32);
+    let opponent_object_id = *(opponent_object.add(0x28) as *const u32);
+    let losers = &mut *std::ptr::addr_of_mut!(CLASH_LOSERS);
+    if *opponent_collision.add(2) & 0x7f != 1 {
+        return !losers.contains(&(object_id, opponent_object_id));
+    }
+    if object_id >> 28 != *BATTLE_OBJECT_CATEGORY_FIGHTER as u32
+    || opponent_object_id >> 28 != *BATTLE_OBJECT_CATEGORY_FIGHTER as u32 {
+        return true;
+    }
+    let power = get_clash_power(sv_battle_object::module_accessor(object_id), id);
+    let opponent_power = get_clash_power(sv_battle_object::module_accessor(opponent_object_id), opponent_id);
+    if (power - opponent_power).abs() < get_rebound_power_diff() {
+        return true;
+    }
+    let pair = if power < opponent_power { (object_id, opponent_object_id) } else { (opponent_object_id, object_id) };
+    // If different hitboxes disagree on who wins, the first result stands.
+    if !losers.contains(&pair) && !losers.contains(&(pair.1, pair.0)) {
+        losers.push(pair);
+    }
+    false
+}
+
 #[skyline::hook(offset = offsets::system::engine::CLASH_SITUATION_MASK, inline)]
 unsafe fn clash_situation_mask(ctx: &mut skyline::hooks::InlineCtx) {
     let attack_module = ctx.registers[20].x() as *const u64;
     let module_accessor = *attack_module.add(1) as *mut BattleObjectModuleAccessor;
     if utility::get_category(&mut *module_accessor) == *BATTLE_OBJECT_CATEGORY_FIGHTER {
         ctx.registers[12].set_w(0xe0000000);
+        let attack_data = ctx.registers[8].x() as *const u8;
+        let collision = *(attack_data.add(0x100) as *const *mut u8);
+        if !collision.is_null() {
+            *(collision.add(0x30) as *mut usize) = clash_collision_check as *const () as usize;
+        }
     }
 }
 
@@ -561,6 +633,9 @@ pub fn install() {
 
         // Stubs parry hitlag calculation
         let _ = skyline::patching::Patch::in_text(offsets::system::engine::SET_PARRY_HITLAG).nop();
+        // Always use the shieldstun multiplier, even if it's less than 1.0
+        let _ = skyline::patching::Patch::in_text(0x641c14).nop();
+        let _ = skyline::patching::Patch::in_text(0x406f2c).nop();
 
         // Removes Phantom Hits
         let _ = skyline::patching::Patch::in_text(offsets::system::engine::PHANTOM_HIT_PATCH).data(0x14000012u32);
@@ -653,6 +728,7 @@ pub fn install() {
             set_clash_hitlag,
             clash_power_diff_check,
             clash_situation_mask,
+            clash_losers_clear,
             reverse_trump_logic,
             force_reflect_full_lifetime,
             shield_break_lr_set,

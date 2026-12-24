@@ -20,10 +20,14 @@ mod acmd;
 mod status;
 mod frame;
 
+mod phantom;
+
 pub fn install() {
     let agent = &mut Agent::new("zelda");
     acmd::install(agent);
     status::install(agent);
     frame::install(agent);
     agent.install();
+
+    phantom::install();
 }

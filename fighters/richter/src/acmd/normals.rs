@@ -119,6 +119,52 @@ unsafe extern "C" fn expression_attack12(agent: &mut L2CAgentBase) {
     }
 }
 
+unsafe extern "C" fn game_attack100(agent: &mut L2CAgentBase) {
+    loop {
+        if macros::is_excute(agent) {
+            FighterAreaModuleImpl::enable_fix_jostle_area(agent.module_accessor, 4.0, 5.0);
+        }
+        frame(agent.lua_state_agent, 2.0);
+        game_attack100_inner(agent);
+        frame(agent.lua_state_agent, 5.0);
+        game_attack100_inner(agent);
+        frame(agent.lua_state_agent, 8.0);
+        game_attack100_inner(agent);
+        frame(agent.lua_state_agent, 11.0);
+        game_attack100_inner(agent);
+        frame(agent.lua_state_agent, 14.0);
+        game_attack100_inner(agent);
+        frame(agent.lua_state_agent, 17.0);
+        game_attack100_inner(agent);
+        macros::wait_loop_clear(agent);
+    }
+}
+
+#[inline(always)]
+unsafe extern "C" fn game_attack100_inner(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 0.5, 361, 10, 0, 8, 7.3, 0.0, 7.5, 10.0, Some(0.0), Some(7.5), Some(13.0), 0.5, 0.7, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_S, *COLLISION_SOUND_ATTR_RICHTER_WHIP, *ATTACK_REGION_WHIP);
+        AttackModule::set_add_reaction_frame(agent.module_accessor, 0, 3.0, false);
+        macros::ATK_SET_SHIELD_SETOFF_MUL(agent, 0, 5);
+    }
+    wait(agent.lua_state_agent, 1.0);
+    if macros::is_excute(agent) {
+        AttackModule::clear_all(agent.module_accessor);
+        WorkModule::on_flag(agent.module_accessor, *FIGHTER_STATUS_ATTACK_FLAG_100_CONTINUE_CHECK);
+    }
+}
+
+unsafe extern "C" fn game_attack100end(agent: &mut L2CAgentBase) {
+    wait(agent.lua_state_agent, 3.0);
+    if macros::is_excute(agent) {
+        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 2.5, 55, 115, 0, 80, 7.5, 0.0, 7.5, 12.0, Some(0.0), Some(7.5), Some(13.0), 2.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_RICHTER_WHIP, *ATTACK_REGION_WHIP);
+    }
+    wait(agent.lua_state_agent, 2.0);
+    if macros::is_excute(agent) {
+        AttackModule::clear_all(agent.module_accessor);
+    }
+}
+
 unsafe extern "C" fn game_attackdash(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 1.0);
     macros::FT_MOTION_RATE(agent, 13.0 / 9.0);
@@ -349,6 +395,12 @@ pub fn install(agent: &mut Agent) {
     agent.acmd("effect_attack12", effect_attack12, Priority::Low);
     agent.acmd("sound_attack12", sound_attack12, Priority::Low);
     agent.acmd("expression_attack12", expression_attack12, Priority::Low);
+
+    agent.acmd("game_attack100", game_attack100, Priority::Low);
+
+    agent.acmd("game_attack100sub", game_attack100_inner, Priority::Low);
+
+    agent.acmd("game_attack100end", game_attack100end, Priority::Low);
 
     agent.acmd("game_attackdash", game_attackdash, Priority::Low);
     agent.acmd("effect_attackdash", effect_attackdash, Priority::Low);

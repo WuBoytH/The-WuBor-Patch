@@ -19,6 +19,8 @@ mod frame;
 mod status;
 pub mod agent_init;
 
+mod kinopiospore;
+
 pub fn install() {
     let agent = &mut Agent::new("daisy");
     acmd::install(agent);
@@ -27,4 +29,6 @@ pub fn install() {
     agent_init::install(agent);
     smashline::add_param_object("daisy", "param_parasol_plummet");
     agent.install();
+
+    kinopiospore::install();
 }

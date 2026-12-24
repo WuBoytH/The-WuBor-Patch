@@ -6,7 +6,7 @@ unsafe extern "C" fn game_attackhi4(agent: &mut L2CAgentBase) {
         WorkModule::on_flag(agent.module_accessor, *FIGHTER_STATUS_ATTACK_FLAG_START_SMASH_HOLD);
     }
     frame(agent.lua_state_agent, 4.0);
-    macros::FT_MOTION_RATE(agent, 2.0);
+    macros::FT_MOTION_RATE(agent, 1.3);
     frame(agent.lua_state_agent, 6.0);
     if macros::is_excute(agent) {
         shield!(agent, *MA_MSC_CMD_SHIELD_ON, *COLLISION_KIND_REFLECTOR, *FIGHTER_TANTAN_REFLECTOR_KIND_ATTACK_HI4_A, *FIGHTER_TANTAN_REFLECTOR_GROUP_ATTACK_HI4);

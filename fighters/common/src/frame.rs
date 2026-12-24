@@ -14,7 +14,7 @@ unsafe extern "C" fn hit_cancel_frame_set(fighter: &mut L2CFighterCommon) {
             VarModule::set_float(fighter.module_accessor, vars::fighter::status::float::HIT_FRAME, frame);
         }
     }
-    
+
     if AttackModule::is_infliction(fighter.module_accessor, *COLLISION_KIND_MASK_HIT)
     || AttackModule::is_infliction(fighter.module_accessor, *COLLISION_KIND_MASK_SHIELD)
     && frame != hit_frame {
@@ -143,6 +143,63 @@ unsafe extern "C" fn burnout_flash_scuffed(fighter: &mut L2CFighterCommon) {
     }
 }
 
+unsafe extern "C" fn clash_handler(fighter: &mut L2CFighterCommon) {
+    if VarModule::is_flag(fighter.module_accessor, vars::fighter::status::flag::CLASH)
+    && !fighter.global_table[IS_STOP].get_bool() {
+        let situation = fighter.global_table[SITUATION_KIND].get_i32();
+        let terms = [
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_S3,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_HI3,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_LW3,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_S4_START,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_HI4_START,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_LW4_START,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_AIR,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_CATCH,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_CATCH_TURN,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_SHOOT,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_SHOOT_AIR,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_SHOOT_S3,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_SHOOT_S4,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_SWING,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_SWING_3,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_SWING_4,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_SWING_BAT_4,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ITEM_THROW,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_N,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_S,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_HI,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_LW,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_FINAL,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_N_COMMAND,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_N2_COMMAND,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_S_COMMAND,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_HI_COMMAND,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_SPECIAL_LW_COMMAND,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_STAND,
+            *FIGHTER_STATUS_TRANSITION_TERM_ID_CONT_ATTACK_COMMAND1,
+        ];
+        let mut enabled = [false; 31];
+        for i in 0..terms.len() {
+            enabled[i] = WorkModule::is_enable_transition_term(fighter.module_accessor, terms[i]);
+            WorkModule::enable_transition_term(fighter.module_accessor, terms[i]);
+        }
+        if situation == *SITUATION_KIND_AIR {
+            fighter.sub_air_check_fall_common();
+        }
+        else {
+            fighter.sub_wait_ground_check_common(false.into());
+        }
+        for i in 0..terms.len() {
+            if !enabled[i] {
+                WorkModule::unable_transition_term(fighter.module_accessor, terms[i])
+            }
+        }
+        VarModule::off_flag(fighter.module_accessor, vars::fighter::status::flag::CLASH);
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn common_fighter_frame(fighter: &mut L2CFighterCommon) {
     unsafe {
@@ -151,5 +208,6 @@ pub extern "C" fn common_fighter_frame(fighter: &mut L2CFighterCommon) {
         purged_handler(fighter);
         // acd(fighter);
         burnout_flash_scuffed(fighter);
+        clash_handler(fighter);
     }
 }

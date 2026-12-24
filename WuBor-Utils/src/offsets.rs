@@ -514,6 +514,20 @@ pub mod system {
         pub static mut CHANGE_ELEC_HITLAG_FOR_ATTACKER : usize = 0x406824;
         /// Also nopped to stub the parry hitlag calculation.
         pub static mut SET_PARRY_HITLAG : usize = 0x641d84;
+        /// Forces a fixed amount of hitlag when two attacks clash.
+        pub static mut SET_CLASH_HITLAG : usize = 0x627b24;
+        /// Stubs the vanilla clash hitlag calculation (together with `SET_CLASH_HITLAG`).
+        pub static mut CLASH_HITLAG_CALC_PATCH : usize = 0x627b20;
+        /// Makes the weaker attack ignore the clash as well when one attack out-prioritizes the other.
+        pub static mut CLASH_POWER_DIFF_CHECK : usize = 0x3e0b0c;
+        /// Skips the change to REBOUND_STOP when two attacks clash, keeping only the clash sound.
+        pub static mut CLASH_REBOUND_STATUS_PATCH : usize = 0x6284f4;
+        /// Lets fighter hitboxes clash with attacks from any situation (in `AttackModule::SetAttack`).
+        pub static mut CLASH_SITUATION_MASK : usize = 0x3dc3a8;
+        /// Pointer to the common battle param accessor, used to read `rebound_power_diff`.
+        pub static mut COMMON_PARAM_ACCESSOR : usize = 0x52b8540;
+        /// Start of `CollisionLogManager::collide`.
+        pub static mut COLLISION_LOG_MANAGER_COLLIDE : usize = 0x3e8170;
         /// Also nopped to remove the vanilla ledge trump check.
         pub static mut REVERSE_TRUMP_LOGIC : usize = 0x617aa4;
         pub static mut FORCE_REFLECT_FULL_LIFETIME : usize = 0x33be338;

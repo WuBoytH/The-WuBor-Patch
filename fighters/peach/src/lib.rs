@@ -18,10 +18,14 @@ mod acmd;
 mod frame;
 mod agent_init;
 
+mod kinopiospore;
+
 pub fn install() {
     let agent = &mut Agent::new("peach");
     acmd::install(agent);
     frame::install(agent);
     agent_init::install(agent);
     agent.install();
+
+    kinopiospore::install();
 }

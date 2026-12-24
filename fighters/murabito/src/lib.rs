@@ -19,10 +19,16 @@ mod status;
 mod frame;
 pub mod helper;
 
+mod firework;
+mod sprinkling_water;
+
 pub fn install() {
     let agent = &mut Agent::new("murabito");
     acmd::install(agent);
     status::install(agent);
     frame::install(agent);
     agent.install();
+
+    firework::install();
+    sprinkling_water::install();
 }

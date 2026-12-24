@@ -20,6 +20,8 @@ mod frame;
 
 mod c4;
 mod cypher;
+mod missile;
+mod trenchmortarbullet;
 
 pub fn install() {
     let agent = &mut Agent::new("snake");
@@ -30,4 +32,6 @@ pub fn install() {
 
     c4::install();
     cypher::install();
+    missile::install();
+    trenchmortarbullet::install();
 }

@@ -6,6 +6,8 @@ mod guard;
 
 mod normals;
 mod smashes;
+mod aerials;
+mod specials;
 mod catch;
 
 mod escape;
@@ -18,6 +20,8 @@ pub fn install(agent: &mut Agent) {
 
     normals::install(agent);
     smashes::install(agent);
+    aerials::install(agent);
+    specials::install(agent);
     catch::install(agent);
 
     escape::install(agent);

@@ -5,6 +5,7 @@ mod dash;
 mod guard;
 
 mod normals;
+mod smashes;
 mod aerials;
 mod specials;
 
@@ -19,6 +20,7 @@ pub fn install(agent: &mut Agent) {
     guard::install(agent);
 
     normals::install(agent);
+    smashes::install(agent);
     aerials::install(agent);
     specials::install(agent);
 

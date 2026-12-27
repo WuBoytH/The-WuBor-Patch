@@ -42,13 +42,6 @@ pub unsafe extern "C" fn spent_meter(module_accessor: *mut BattleObjectModuleAcc
                 );
                 spent = true;
             }
-            if spent {
-                VarModule::set_int(
-                    module_accessor,
-                    vars::yu::instance::int::SP_EFFECT_TIMER,
-                    vl::param_private::sp_effect_timer_shadow
-                );
-            }
         }
         else if sp >= vl::param_private::sp_single {
             VarModule::set_float(
@@ -57,11 +50,6 @@ pub unsafe extern "C" fn spent_meter(module_accessor: *mut BattleObjectModuleAcc
                 vl::param_private::sp_single
             );
             spent = true;
-            VarModule::set_int(
-                module_accessor,
-                vars::yu::instance::int::SP_EFFECT_TIMER,
-                vl::param_private::sp_effect_timer
-            );
         }
     }
     if spent {
@@ -84,11 +72,6 @@ pub unsafe extern "C" fn spent_meter_super(module_accessor: *mut BattleObjectMod
                 vars::yu::instance::float::SPENT_SP,
                 vl::param_private::sp_super_shadow
             );
-            VarModule::set_int(
-                module_accessor,
-                vars::yu::instance::int::SP_EFFECT_TIMER,
-                vl::param_private::sp_effect_timer_shadow
-            );
             spent = true;
         }
         else if sp >= vl::param_private::sp_super {
@@ -96,11 +79,6 @@ pub unsafe extern "C" fn spent_meter_super(module_accessor: *mut BattleObjectMod
                 module_accessor,
                 vars::yu::instance::float::SPENT_SP,
                 vl::param_private::sp_super
-            );
-            VarModule::set_int(
-                module_accessor,
-                vars::yu::instance::int::SP_EFFECT_TIMER,
-                vl::param_private::sp_effect_timer
             );
             spent = true;
         }
@@ -176,48 +154,14 @@ pub unsafe extern "C" fn sp_glow_handler(module_accessor: *mut BattleObjectModul
     }
 }
 
-pub unsafe extern "C" fn sp_gauge_handler(module_accessor: *mut BattleObjectModuleAccessor, remove: bool) {
-    EffectModule::kill_kind(module_accessor, Hash40::new("sys_starrod_bullet"), false, true);
-    if !remove {
-        let mut level = VarModule::get_int(module_accessor, vars::yu::instance::int::SP_LEVEL);
-        if VarModule::is_flag(module_accessor, vars::yu::instance::flag::SHADOW_FRENZY) {
-            level += 1;
-        }
-        while level > 0 {
-            let pos = match level {
-                2 => vars::yu::SP_2,
-                3 => vars::yu::SP_3,
-                4 => vars::yu::SP_4,
-                5 => vars::yu::SP_5,
-                6 => vars::yu::SP_6,
-                _ => vars::yu::SP_1,
-            };
-            EffectModule::req_follow(module_accessor, Hash40::new("sys_starrod_bullet"), Hash40::new("top"), &pos, &vars::ZERO_VECTOR, 0.3, false, 0, 0, 0, 0, 0, false, false);
-            level -= 1;
-        }
-    }
-}
-
-pub unsafe extern "C" fn sp_diff_checker(module_accessor: *mut BattleObjectModuleAccessor) {
+/// Keeps the HUD SP window in step with the SP gauge.
+/// `instant` snaps the window to the current value, otherwise it only sends changes and lets the bar animate.
+pub unsafe extern "C" fn sp_hud_update(module_accessor: *mut BattleObjectModuleAccessor, instant: bool) {
     let sp = VarModule::get_float(module_accessor, vars::yu::instance::float::SP_GAUGE);
-    let level = sp / vl::param_private::sp_single;
-    VarModule::set_int(module_accessor, vars::yu::instance::int::SP_LEVEL, level as i32);
-    if VarModule::is_flag(module_accessor, vars::yu::instance::flag::SHADOW_FRENZY) {
-        VarModule::set_int(module_accessor, vars::yu::instance::int::SP_EFFECT_TIMER, vl::param_private::sp_effect_timer_shadow);
-    }
-    else {
-        VarModule::set_int(module_accessor, vars::yu::instance::int::SP_EFFECT_TIMER, vl::param_private::sp_effect_timer);
-    }
-    let mut level = VarModule::get_int(module_accessor, vars::yu::instance::int::SP_LEVEL);
-    if VarModule::is_flag(module_accessor, vars::yu::instance::flag::SHADOW_FRENZY)
-    && sp > 0.0 {
-        level += 1;
-    }
-    if level == 0 {
-        sp_gauge_handler(module_accessor, true);
-    }
-    else {
-        sp_gauge_handler(module_accessor, false);
+    if instant
+    || sp != VarModule::get_float(module_accessor, vars::yu::instance::float::SP_GAUGE_HUD) {
+        FGCModule::update_hud_sp(module_accessor, sp, instant);
+        VarModule::set_float(module_accessor, vars::yu::instance::float::SP_GAUGE_HUD, sp);
     }
 }
 

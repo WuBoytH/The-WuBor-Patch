@@ -94,7 +94,6 @@ unsafe extern "C" fn lucina_special_n_command_main(fighter: &mut L2CFighterCommo
         FGCModule::update_meter(fighter.module_accessor, -spent, meter_max, vars::yu::instance::float::SP_GAUGE);
         VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SP_FLASH_TIMER, 40);
         VarModule::on_flag(fighter.module_accessor, vars::yu::status::flag::IS_EX);
-        sp_diff_checker(fighter.module_accessor);
     }
     lucina_special_n_main(fighter)
 }

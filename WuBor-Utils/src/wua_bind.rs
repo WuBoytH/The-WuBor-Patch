@@ -416,6 +416,56 @@ pub mod FGCModule {
         VarModule::set_float(module_accessor, meter_const, meter);
     }
 
+    /// Feeds a value into the SP window of the fighter's HUD, the one vanilla only drives for Brave.
+    /// The window shows 0 to 100. `instant` snaps to the value, otherwise the bar animates towards it.
+    pub unsafe fn update_hud_sp(module_accessor: *mut BattleObjectModuleAccessor, sp: f32, instant: bool) {
+        #[repr(C)]
+        struct SpEvent {
+            vtable: usize,
+            event_id: u32,
+            entry_id: u32,
+            sp: f32
+        }
+
+        let (event_id, vtable) = if instant {
+            (0x5c, crate::offsets::fighter::brave::SP_SET_EVENT_VTABLE)
+        }
+        else {
+            (0x5d, crate::offsets::fighter::brave::SP_CHANGE_EVENT_VTABLE)
+        };
+        let event = SpEvent {
+            vtable: skyline::hooks::getRegionAddress(skyline::hooks::Region::Text) as usize + vtable,
+            event_id,
+            entry_id: WorkModule::get_int(module_accessor, *FIGHTER_INSTANCE_WORK_ID_INT_ENTRY_ID) as u32,
+            sp
+        };
+
+        // smash_rs has no event defined for these ids, so the listeners are walked by hand,
+        // the same way FighterSpecializer_Brave::add_sp does it.
+        // FighterManager starts with a pointer to its event manager:
+        // the event count at 0x0, and at 0x8 the array of listener lists, 0x18 bytes per event id.
+        let Some(manager) = smash_rs::app::FighterManager::instance() else {
+            return;
+        };
+        let event_manager = *(manager as *const smash_rs::app::FighterManager as *const *const u8);
+        if event_manager.is_null() || *(event_manager as *const u32) <= event_id {
+            return;
+        }
+        let lists = *(event_manager.add(0x8) as *const *const u8);
+        // Each list is circular, and its head node sits 0x8 into the list.
+        let head = lists.add(0x18 * event_id as usize + 0x8) as *const *const u64;
+        let mut node = *head;
+        while node as *const *const u64 != head {
+            // node[0] is the next node, node[2] is the listener.
+            let listener = *node.add(2) as *const *const u64;
+            if !listener.is_null() {
+                let call: extern "C" fn(*const *const u64, *const SpEvent) = std::mem::transmute(*(*listener).add(3));
+                call(listener, &event);
+            }
+            node = *node as *const u64;
+        }
+    }
+
     /// Calls the EX flash graphic.
     #[inline(always)]
     pub unsafe fn ex_flash(fighter: &mut L2CAgentBase) {

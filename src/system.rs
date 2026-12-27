@@ -4,6 +4,7 @@ mod init_settings;
 pub mod func_links;
 mod fighterutil;
 mod menu;
+mod hud;
 mod music;
 mod fighterspecializer;
 mod engine;
@@ -21,6 +22,7 @@ pub fn install() {
     // sound::install();
     fighterutil::install();
     menu::install();
+    hud::install();
     music::install();
     fighterspecializer::install();
     engine::install();

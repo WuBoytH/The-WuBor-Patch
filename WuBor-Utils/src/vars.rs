@@ -639,8 +639,6 @@ pub mod lucario_auraball {
 }
 
 pub mod yu { // lucina
-    use super::*;
-
     pub mod instance {
         pub mod flag {
             pub const DISABLE_SPECIAL_N_S : i32 = 0x0100;
@@ -650,17 +648,18 @@ pub mod yu { // lucina
             pub const HEROIC_GRAB : i32 = 0x0104;
         }
         pub mod int {
-            pub const SP_LEVEL : i32 = 0x0100;
-            pub const SP_EFFECT_TIMER : i32 = 0x0101;
-            pub const SP_FLASH_TIMER : i32 = 0x0102;
-            pub const SP_GLOW_TIMER : i32 = 0x0103;
-            pub const SHADOW_EFF_ID : i32 = 0x0104;
-            pub const SP_GAIN_PENALTY : i32 = 0x0105;
+            pub const SP_FLASH_TIMER : i32 = 0x0100;
+            pub const SHADOW_EFF_ID : i32 = 0x0101;
+            pub const SP_GAIN_PENALTY : i32 = 0x0102;
+            /// Frames left of forcing the SP value onto the HUD.
+            pub const SP_HUD_SYNC_TIMER : i32 = 0x0103;
         }
         pub mod float {
             pub const SP_GAUGE : i32 = 0x0100;
             pub const SPENT_SP : i32 = 0x0101;
             pub const SP_GAUGE_MAX : i32 = 0x0102;
+            /// The SP value last sent to the HUD.
+            pub const SP_GAUGE_HUD : i32 = 0x0103;
         }
     }
     pub mod status {
@@ -682,13 +681,6 @@ pub mod yu { // lucina
         pub const SPECIAL_S_COMMAND       : i32 = 0x1EB + 1;
         pub const SPECIAL_HI_COMMAND      : i32 = 0x1EB + 2;
     }
-
-    pub const SP_1 : Vector3f = Vector3f{x: 0.0, y: 22.0, z: -6.0};
-    pub const SP_2 : Vector3f = Vector3f{x: 0.0, y: 22.0, z: -2.0};
-    pub const SP_3 : Vector3f = Vector3f{x: 0.0, y: 22.0, z: 2.0};
-    pub const SP_4 : Vector3f = Vector3f{x: 0.0, y: 22.0, z: 6.0};
-    pub const SP_5 : Vector3f = Vector3f{x: 0.0, y: 27.0, z: -2.0};
-    pub const SP_6 : Vector3f = Vector3f{x: 0.0, y: 27.0, z: 2.0};
 
     pub static YU_AUDIO: [&'static str; 36] = ["appeal01", "appeal02", "attack01", "attack02", "attack03", "attack04", "attack05", "attack06", "attack07", "cliffcatch", "damage_twinkle", "damage01", "damage02", "damage03", "damagefly01", "damagefly02", "final", "furafura", "furasleep", "heavyget", "jump01", "missfoot01", "missfoot02", "ottotto", "passive", "special_h01", "special_l01", "special_l02", "special_n01", "swimup", "win01", "win02", "win03", "win_marth", "win_ike", "knockout"];
     pub static YU_SEQ: [&'static str; 8] = ["attack", "special_n", "special_l", "special_h", "futtobi01", "futtobi02", "jump", "ottotto"];

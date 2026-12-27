@@ -1226,7 +1226,6 @@ unsafe extern "C" fn game_speciallwhit(agent: &mut L2CAgentBase) {
         AttackModule::set_force_reaction(agent.module_accessor, 0, true, false);
         VarModule::on_flag(agent.module_accessor, vars::yu::instance::flag::SHADOW_FRENZY);
         VarModule::off_flag(agent.module_accessor, vars::yu::instance::flag::DISABLE_SPECIAL_N_S);
-        sp_diff_checker(agent.module_accessor);
     }
     macros::FT_MOTION_RATE(agent, 2.0);
     frame(agent.lua_state_agent, 8.0);
@@ -1286,7 +1285,6 @@ unsafe extern "C" fn game_specialairlwhit(agent: &mut L2CAgentBase) {
         AttackModule::set_force_reaction(agent.module_accessor, 0, true, false);
         VarModule::on_flag(agent.module_accessor, vars::yu::instance::flag::SHADOW_FRENZY);
         VarModule::off_flag(agent.module_accessor, vars::yu::instance::flag::DISABLE_SPECIAL_N_S);
-        sp_diff_checker(agent.module_accessor);
     }
     macros::FT_MOTION_RATE(agent, 2.0);
     frame(agent.lua_state_agent, 8.0);
@@ -1295,6 +1293,12 @@ unsafe extern "C" fn game_specialairlwhit(agent: &mut L2CAgentBase) {
     }
     frame(agent.lua_state_agent, 20.0);
     macros::FT_MOTION_RATE(agent, 1.0);
+}
+
+unsafe extern "C" fn game_awakening(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::FT_START_CUTIN(agent);
+    }
 }
 
 pub fn install(agent: &mut Agent) {
@@ -1405,4 +1409,6 @@ pub fn install(agent: &mut Agent) {
     agent.acmd("effect_specialairlwhit", effect_speciallwhit, Priority::Low);
     agent.acmd("sound_specialairlwhit", sound_speciallwhit, Priority::Low);
     agent.acmd("expression_specialairlwhit", expression_speciallwhit, Priority::Low);
+
+    agent.acmd("game_awakening", game_awakening, Priority::Low);
 }

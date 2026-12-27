@@ -43,14 +43,28 @@ unsafe extern "C" fn lucina_special_s_main(fighter: &mut L2CFighterCommon) -> L2
     MotionModule::change_motion(
         fighter.module_accessor,
         Hash40::new("special_air_s1"),
-        1.0,
+        0.0,
         1.0,
         false,
         0.0,
         false,
         false
     );
+
+    if !StopModule::is_stop(fighter.module_accessor) {
+        lucina_special_s_substatus(fighter);
+    }
+    fighter.global_table[SUB_STATUS].assign(&L2CValue::Ptr(lucina_special_s_substatus as *const () as _));
+
     fighter.sub_shift_status_main(L2CValue::Ptr(lucina_raginglion_loop as *const () as _))
+}
+
+unsafe extern "C" fn lucina_special_s_substatus(fighter: &mut L2CFighterCommon) -> L2CValue {
+    if fighter.global_table[STATUS_FRAME].get_f32() < 2.0 {
+        check_sp_skill(fighter.module_accessor);
+        ControlModule::clear_command(fighter.module_accessor, false);
+    }
+    0.into()
 }
 
 unsafe extern "C" fn lucina_raginglion_loop(fighter: &mut L2CFighterCommon) -> L2CValue {
@@ -80,13 +94,6 @@ unsafe extern "C" fn lucina_special_s_command_init(fighter: &mut L2CFighterCommo
 }
 
 unsafe extern "C" fn lucina_special_s_command_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if spent_meter(fighter.module_accessor, false) {
-        let spent = VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SPENT_SP);
-        let meter_max = VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE_MAX);
-        FGCModule::update_meter(fighter.module_accessor, -spent, meter_max, vars::yu::instance::float::SP_GAUGE);
-        VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SP_FLASH_TIMER, 40);
-        VarModule::on_flag(fighter.module_accessor, vars::yu::status::flag::IS_EX);
-    }
     lucina_special_s_main(fighter)
 }
 

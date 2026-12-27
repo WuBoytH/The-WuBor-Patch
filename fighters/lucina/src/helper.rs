@@ -187,3 +187,18 @@ pub extern "C" fn handle_slow(
         }
     }
 }
+
+pub unsafe extern "C" fn check_sp_skill(module_accessor: *mut BattleObjectModuleAccessor) -> bool {
+    if !VarModule::is_flag(module_accessor, vars::yu::status::flag::IS_EX)
+    && ControlModule::get_button(module_accessor) & 3 == 3
+    && spent_meter(module_accessor, false) {
+        let spent = VarModule::get_float(module_accessor, vars::yu::instance::float::SPENT_SP);
+        let meter_max = VarModule::get_float(module_accessor, vars::yu::instance::float::SP_GAUGE_MAX);
+        FGCModule::update_meter(module_accessor, -spent, meter_max, vars::yu::instance::float::SP_GAUGE);
+        VarModule::set_int(module_accessor, vars::yu::instance::int::SP_FLASH_TIMER, 40);
+        VarModule::on_flag(module_accessor, vars::yu::status::flag::IS_EX);
+        return true;
+    }
+
+    false
+}

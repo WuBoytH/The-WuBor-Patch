@@ -132,6 +132,57 @@ unsafe extern "C" fn lucina_on_attack(vtable: u64, fighter: &mut Fighter, log: u
     marth_lucina_on_attack(vtable, fighter, log);
 }
 
+unsafe extern "C" fn lucina_on_status_change2(_vtable: u64, fighter: &mut Fighter) {
+    let module_accessor = fighter.battle_object.module_accessor;
+    let status = StatusModule::status_kind(module_accessor);
+    let force_reset;
+    let command_kind;
+    if [
+        *FIGHTER_STATUS_KIND_SPECIAL_N,
+        *FIGHTER_STATUS_KIND_SPECIAL_S,
+        *FIGHTER_STATUS_KIND_SPECIAL_HI,
+        *FIGHTER_STATUS_KIND_SPECIAL_LW,
+        *FIGHTER_STATUS_KIND_FINAL,
+        *FIGHTER_RYU_STATUS_KIND_FINAL2
+    ].contains(&status) {
+        force_reset = true;
+        command_kind = -1;
+    }
+    else if status == vars::yu::status::SPECIAL_N_COMMAND {
+        force_reset = false;
+        command_kind = 0;
+    }
+    else if status == vars::yu::status::SPECIAL_S_COMMAND {
+        force_reset = false;
+        command_kind = 2;
+    }
+    else if status == vars::yu::status::SPECIAL_HI_COMMAND {
+        force_reset = false;
+        command_kind = 3;
+    }
+    else {
+        force_reset = true;
+        command_kind = -1;
+    }
+
+    let lr = PostureModule::lr(module_accessor);
+
+    if command_kind < 0 {
+        if !force_reset {
+            return;
+        }
+    }
+    else {
+        let special_command_lr = ControlModule::get_special_command_lr(module_accessor, command_kind);
+        if special_command_lr != 0.0 && special_command_lr != lr {
+            PostureModule::set_lr(module_accessor, special_command_lr);
+            PostureModule::update_rot_y_lr(module_accessor);
+        }
+    }
+
+    // CommandModule::reset_special_command(module_accessor, false);
+}
+
 pub fn install() {
     replace_fighter_vtable(
         *FIGHTER_KIND_LUCINA,
@@ -157,5 +208,10 @@ pub fn install() {
         *FIGHTER_KIND_LUCINA,
         FighterVtableSlot::OnAttack,
         lucina_on_attack as *const () as _
+    );
+    replace_fighter_vtable(
+        *FIGHTER_KIND_LUCINA,
+        FighterVtableSlot::OnStatusChange2,
+        lucina_on_status_change2 as *const () as _
     );
 }

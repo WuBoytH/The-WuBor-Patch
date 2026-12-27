@@ -2,11 +2,13 @@ use super::*;
 use super::super::helper::*;
 
 unsafe extern "C" fn lucina_special_hi_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    let turn = if fighter.global_table[STATUS_KIND_INTERRUPT].get_i32() != vars::yu::status::SPECIAL_HI_COMMAND {
-        *FIGHTER_STATUS_ATTR_START_TURN as u32
+    let (turn, ex) = if fighter.global_table[STATUS_KIND_INTERRUPT].get_i32() != vars::yu::status::SPECIAL_HI_COMMAND {
+        (*FIGHTER_STATUS_ATTR_START_TURN as u32, false)
     }
     else {
-        0
+        let gamble = fighter.global_table[PREV_STATUS_KIND].get_i32() == *FIGHTER_STATUS_KIND_ATTACK_DASH
+        && VarModule::is_flag(fighter.module_accessor, vars::yu::status::flag::ATTACK_DASH_BIG_GAMBLE);
+        (0, gamble)
     };
     StatusModule::init_settings(
         fighter.module_accessor,
@@ -32,6 +34,13 @@ unsafe extern "C" fn lucina_special_hi_pre(fighter: &mut L2CFighterCommon) -> L2
         *FIGHTER_POWER_UP_ATTACK_BIT_SPECIAL_HI as u32,
         0
     );
+    if ex {
+        let spent = VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SPENT_SP);
+        let meter_max = VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE_MAX);
+        FGCModule::update_meter(fighter.module_accessor, -spent, meter_max, vars::yu::instance::float::SP_GAUGE);
+        VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SP_FLASH_TIMER, 40);
+        VarModule::on_flag(fighter.module_accessor, vars::yu::status::flag::IS_EX);
+    }
     0.into()
 }
 
@@ -72,6 +81,9 @@ unsafe extern "C" fn lucina_special_hi_main(fighter: &mut L2CFighterCommon) -> L
 }
 
 unsafe extern "C" fn lucina_special_hi_substatus(fighter: &mut L2CFighterCommon) -> L2CValue {
+    if fighter.global_table[STATUS_FRAME].get_f32() < 2.0 {
+        check_sp_skill(fighter.module_accessor);
+    }
     if WorkModule::is_flag(fighter.module_accessor, *FIGHTER_MARTH_STATUS_SPECIAL_HI_FLAG_TRANS_MOVE) {
         GroundModule::correct(fighter.module_accessor, GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
         fighter.set_situation(SITUATION_KIND_AIR.into());
@@ -121,13 +133,6 @@ unsafe extern "C" fn lucina_special_hi_command_init(fighter: &mut L2CFighterComm
 }
 
 unsafe extern "C" fn lucina_special_hi_command_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if spent_meter(fighter.module_accessor, false) {
-        let spent = VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SPENT_SP);
-        let meter_max = VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE_MAX);
-        FGCModule::update_meter(fighter.module_accessor, -spent, meter_max, vars::yu::instance::float::SP_GAUGE);
-        VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SP_FLASH_TIMER, 40);
-        VarModule::on_flag(fighter.module_accessor, vars::yu::status::flag::IS_EX);
-    }
     lucina_special_hi_main(fighter)
 }
 

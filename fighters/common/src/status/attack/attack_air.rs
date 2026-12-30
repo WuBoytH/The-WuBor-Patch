@@ -58,7 +58,8 @@ unsafe extern "C" fn bind_address_call_status_end_attackair(fighter: &mut L2CFig
 
 #[skyline::hook(replace = L2CFighterCommon_status_end_AttackAir)]
 unsafe extern "C" fn status_end_attackair(fighter: &mut L2CFighterCommon, _agent: &mut L2CAgent) -> L2CValue {
-    if fighter.global_table[STATUS_KIND].get_i32() != *FIGHTER_STATUS_KIND_ATTACK_AIR {
+    if fighter.global_table[STATUS_KIND].get_i32() != *FIGHTER_STATUS_KIND_ATTACK_AIR
+    || CancelModule::is_enable_cancel(fighter.module_accessor) {
         FGCModule::reset_used_aerials(fighter);
     }
     fighter.status_end_Jump();

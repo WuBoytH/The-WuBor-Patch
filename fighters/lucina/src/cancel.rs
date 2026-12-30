@@ -52,6 +52,9 @@ unsafe extern "C" fn lucina_attackair_set_cancels(fighter: &mut L2CFighterCommon
     let mot = MotionModule::motion_kind(fighter.module_accessor);
     let mut flags = vars::ATTACK_AIR_N_MASK + vars::ATTACK_AIR_F_MASK + vars::ATTACK_AIR_B_MASK + vars::ATTACK_AIR_HI_MASK + vars::ATTACK_AIR_LW_MASK;
     VarModule::on_flag(fighter.module_accessor, vars::fighter::status::flag::ENABLE_AERIAL_STRING);
+    if mot == hash40("attack_air_lw") {
+        return true;
+    }
     if mot == hash40("attack_air_n") {
         FGCModule::disable_aerial(fighter, vars::ATTACK_AIR_N_MASK);
     }

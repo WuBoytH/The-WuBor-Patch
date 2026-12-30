@@ -4,7 +4,9 @@ use super::super::helper::*;
 unsafe extern "C" fn lucina_special_n_main(fighter: &mut L2CFighterCommon) -> L2CValue {
     WorkModule::off_flag(fighter.module_accessor, *FIGHTER_MARTH_STATUS_SPECIAL_N_FLAG_CONTINUE_MOT);
     WorkModule::off_flag(fighter.module_accessor, *FIGHTER_MARTH_STATUS_SPECIAL_N_FLAG_CHARGE_MAX);
-    VarModule::on_flag(fighter.module_accessor, vars::yu::instance::flag::DISABLE_SPECIAL_N_S);
+    if fighter.global_table[SITUATION_KIND].get_i32() != *SITUATION_KIND_GROUND {
+        VarModule::on_flag(fighter.module_accessor, vars::yu::instance::flag::DISABLE_SPECIAL_N_S);
+    }
     lucina_special_n_mot_helper(fighter);
 
     if !StopModule::is_stop(fighter.module_accessor) {

@@ -37,7 +37,6 @@ unsafe extern "C" fn lucina_special_s4_main(fighter: &mut L2CFighterCommon) -> L
         FGCModule::update_meter(fighter.module_accessor, -spent, meter_max, vars::yu::instance::float::SP_GAUGE);
         VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SP_FLASH_TIMER, 40);
         VarModule::on_flag(fighter.module_accessor, vars::yu::status::flag::IS_EX);
-        sp_diff_checker(fighter.module_accessor);
     }
     KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_MOTION);
     MotionModule::change_motion(

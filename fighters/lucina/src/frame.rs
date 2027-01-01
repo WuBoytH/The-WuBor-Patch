@@ -1,35 +1,8 @@
-use super::{*, vl, helper::*};
+use super::{*, helper::*};
 
 extern "C" {
     #[link_name = "common_fighter_frame"]
     pub fn common_fighter_frame(fighter: &mut L2CFighterCommon);
-}
-
-unsafe extern "C" fn lucina_reset_vars(fighter: &mut L2CFighterCommon) {
-    if StatusModule::status_kind(fighter.module_accessor) == *FIGHTER_STATUS_KIND_REBIRTH {
-        VarModule::off_flag(fighter.module_accessor, vars::yu::instance::flag::DISABLE_SPECIAL_N_S);
-        VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SP_GLOW_TIMER, 0);
-        VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SP_EFFECT_TIMER, 0);
-        VarModule::set_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE_MAX, 100.0);
-        VarModule::set_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE, 0.0);
-        VarModule::off_flag(fighter.module_accessor, vars::yu::instance::flag::AWAKENING);
-        VarModule::off_flag(fighter.module_accessor, vars::yu::instance::flag::SHADOW_FRENZY);
-    }
-    if StatusModule::situation_kind(fighter.module_accessor) == *SITUATION_KIND_GROUND
-    || StatusModule::situation_kind(fighter.module_accessor) == *SITUATION_KIND_CLIFF {
-        VarModule::off_flag(fighter.module_accessor, vars::yu::instance::flag::DISABLE_SPECIAL_N_S);
-    }
-}
-
-unsafe extern "C" fn lucina_meter_controller(fighter: &mut L2CFighterCommon) {
-    if VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE) >= 25.0
-    || VarModule::is_flag(fighter.module_accessor, vars::yu::instance::flag::SHADOW_FRENZY) {
-        if VarModule::get_int(fighter.module_accessor, vars::yu::instance::int::SP_GLOW_TIMER) == 0 {
-            sp_glow_handler(fighter.module_accessor);
-            VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SP_GLOW_TIMER, 4);
-        }
-        VarModule::dec_int(fighter.module_accessor, vars::yu::instance::int::SP_GLOW_TIMER);
-    }
 }
 
 unsafe extern "C" fn lucina_training_tools(fighter: &mut L2CFighterCommon) {
@@ -65,52 +38,8 @@ unsafe extern "C" fn lucina_training_tools(fighter: &mut L2CFighterCommon) {
     }
 }
 
-unsafe extern "C" fn lucina_meter_display(fighter: &mut L2CFighterCommon) {
-    let level = VarModule::get_int(fighter.module_accessor, vars::yu::instance::int::SP_LEVEL);
-    let sp = VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE);
-    let new_level = sp / vl::param_private::sp_single;
-    if level != new_level as i32 {
-        sp_diff_checker(fighter.module_accessor);
-    }
-
-    if VarModule::get_int(fighter.module_accessor, vars::yu::instance::int::SP_EFFECT_TIMER) > 0 {
-        VarModule::dec_int(fighter.module_accessor, vars::yu::instance::int::SP_EFFECT_TIMER);
-        if VarModule::get_int(fighter.module_accessor, vars::yu::instance::int::SP_EFFECT_TIMER) == 0 {
-            sp_gauge_handler(fighter.module_accessor, true);
-        }
-    }
-}
-
 unsafe extern "C" fn lucina_normal_shadow_effects(fighter: &mut L2CFighterCommon) {
     if shadow_id(fighter.module_accessor) {
-        let eff = VarModule::get_int(fighter.module_accessor, vars::yu::instance::int::SHADOW_EFF_ID) as u32;
-        if !EffectModule::is_exist_effect(fighter.module_accessor, eff) {
-            EffectModule::req_follow(
-                fighter.module_accessor,
-                Hash40::new("sys_aura_light"),
-                Hash40::new("hip"),
-                &vars::ZERO_VECTOR,
-                &vars::ZERO_VECTOR,
-                4.0,
-                false,
-                0,
-                0,
-                0,
-                0,
-                0,
-                false,
-                false
-            );
-            let eff = EffectModule::get_last_handle(fighter.module_accessor) as u32;
-            EffectModule::set_rgb(fighter.module_accessor, eff, 0.0, 0.0, 1.0);
-            EffectModule::set_rate(fighter.module_accessor, eff, 0.3);
-            VarModule::set_int(fighter.module_accessor, vars::yu::instance::int::SHADOW_EFF_ID, eff as i32);
-        }
-        DamageModule::set_damage_mul(fighter.module_accessor, vl::param_private::shadow_type_damage_mul);
-        if VarModule::is_flag(fighter.module_accessor, vars::yu::instance::flag::SHADOW_FRENZY) {
-            let amount = vl::param_private::shadow_frenzy_sp_drain;
-            VarModule::sub_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE, amount);
-        }
         if SoundModule::is_playing(fighter.module_accessor, Hash40::new("vc_lucina_missfoot01")) {
             SoundModule::stop_se(fighter.module_accessor, Hash40::new("vc_lucina_missfoot01"), 0);
             macros::PLAY_SE(fighter, Hash40::new("vc_shadow_missfoot01"));
@@ -127,30 +56,6 @@ unsafe extern "C" fn lucina_normal_shadow_effects(fighter: &mut L2CFighterCommon
             SoundModule::stop_se(fighter.module_accessor, Hash40::new("vc_lucina_knockout"), 0);
             macros::PLAY_SE(fighter, Hash40::new("vc_shadow_knockout"));
         }
-    }
-    else {
-        if DamageModule::damage(fighter.module_accessor, 0) >= vl::param_private::awakening_activation_damage {
-            if !VarModule::is_flag(fighter.module_accessor, vars::yu::instance::flag::AWAKENING)
-            && StatusModule::situation_kind(fighter.module_accessor) == *SITUATION_KIND_GROUND
-            && !MiscModule::is_damage_check(fighter.module_accessor, false)
-            && sv_information::is_ready_go() {
-                VarModule::set_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE_MAX, vl::param_private::awakening_sp_max);
-                FGCModule::update_meter(fighter.module_accessor, vl::param_private::awakening_sp_gain, vl::param_private::awakening_sp_max, vars::yu::instance::float::SP_GAUGE);
-                VarModule::on_flag(fighter.module_accessor, vars::yu::instance::flag::AWAKENING);
-                macros::FT_START_CUTIN(fighter);
-            }
-        }
-        if VarModule::is_flag(fighter.module_accessor, vars::yu::instance::flag::AWAKENING) {
-            DamageModule::set_damage_mul(fighter.module_accessor, vl::param_private::awakening_damage_mul);
-        }
-    }
-}
-
-unsafe extern "C" fn lucina_on_empty_sp_meter(fighter: &mut L2CFighterCommon) {
-    if VarModule::get_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE) <= 0.0 {
-        VarModule::set_float(fighter.module_accessor, vars::yu::instance::float::SP_GAUGE, 0.0);
-        VarModule::off_flag(fighter.module_accessor, vars::yu::instance::flag::SHADOW_FRENZY);
-        sp_diff_checker(fighter.module_accessor);
     }
 }
 
@@ -219,12 +124,8 @@ unsafe extern "C" fn lucina_sb_flash(fighter: &mut L2CFighterCommon) {
 
 unsafe extern "C" fn on_main(fighter: &mut L2CFighterCommon) {
     common_fighter_frame(fighter);
-    lucina_reset_vars(fighter);
-    lucina_meter_controller(fighter);
     lucina_training_tools(fighter);
     lucina_normal_shadow_effects(fighter);
-    lucina_on_empty_sp_meter(fighter);
-    lucina_meter_display(fighter);
     lucina_one_more_check(fighter);
     lucina_sb_flash(fighter);
 }

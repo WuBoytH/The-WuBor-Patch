@@ -356,29 +356,9 @@ impl CustomCancelManager {
     pub extern "Rust" fn add_cancel_info(agent: Hash40, status: i32, info: CancelInfo) -> bool {
         let mut manager = CUSTOM_CANCEL_MANAGER.write();
         if let Some(agent_infos) = manager.cancel_infos.get_mut(&agent) {
-            if agent_infos.contains_key(&status) {
-                // println!("[CustomCancelManager] Cannot overwrite {:#x}'s Cancel Info for status {:#x}", agent.hash, status);
-            }
-            else {
-                agent_infos.insert(status, info);
-                // println!("[CustomCancelManager] Writing {:#x}'s Cancel Info for status {:#x}", agent.hash, status);
-                return true;
-            }
-        }
-        false
-    }
-
-    #[export_name = "CustomCancelManager__add_cancel_info_force"]
-    pub extern "Rust" fn add_cancel_info_force(agent: Hash40, status: i32, info: CancelInfo) -> bool {
-        let mut manager = CUSTOM_CANCEL_MANAGER.write();
-        if let Some(agent_infos) = manager.cancel_infos.get_mut(&agent) {
-            if !agent_infos.insert(status, info).is_none() {
-                // println!("[CustomCancelManager] Overwriting {:#x}'s Cancel Info for status {:#x}", agent.hash, status);
-            }
-            else {
-                // println!("[CustomCancelManager] Writing {:#x}'s Cancel Info for status {:#x}", agent.hash, status);
-                return true;
-            }
+            agent_infos.insert(status, info);
+            // println!("[CustomCancelManager] Writing {:#x}'s Cancel Info for status {:#x}", agent.hash, status);
+            return true;
         }
         false
     }
@@ -434,7 +414,7 @@ impl CustomCancelManager {
                 // Special Cancel
 
                 let special_cancel = cancel_info.special_cancel;
-                
+
                 let mut specials: &[i32] = &cancel_info.specials;
 
                 let condition =
@@ -482,7 +462,7 @@ impl CustomCancelManager {
                 else {
                     cancel_window
                 };
-                
+
                 if flag_check && condition
                 && special_cancel_common(fighter, situation.into(), specials).get_bool() {
                     return true;
@@ -493,7 +473,7 @@ impl CustomCancelManager {
                 let normal_cancel = cancel_info.normal_cancel;
 
                 let mut normals: &[i32] = &cancel_info.normals;
-                
+
                 let condition =
                 if cancel_info.alt_info.is_some()
                 && {
@@ -532,14 +512,14 @@ impl CustomCancelManager {
                 else {
                     cancel_info.normal_cancel_require_flag
                 };
-                
+
                 let flag_check = if require_flag {
                     VarModule::is_flag(fighter.module_accessor, fighter::status::flag::NORMAL_CANCEL)
                 }
                 else {
                     cancel_window
                 };
-                
+
                 if flag_check && condition
                 && normal_cancel_common(fighter, normals).get_bool() {
                     return true;
@@ -588,14 +568,14 @@ impl CustomCancelManager {
                     else {
                         cancel_info.jump_cancel_require_flag
                     };
-                    
+
                     let flag_check = if require_flag {
                         VarModule::is_flag(fighter.module_accessor, fighter::status::flag::JUMP_CANCEL)
                     }
                     else {
                         cancel_window
                     };
-                    
+
                     condition && flag_check
                 };
 
@@ -638,7 +618,7 @@ impl CustomCancelManager {
                 else {
                     cancel_info.aerial_cancel_require_flag
                 };
-                
+
                 let flag_check = if require_flag {
                     VarModule::is_flag(fighter.module_accessor, fighter::status::flag::NORMAL_CANCEL)
                 }
@@ -700,14 +680,14 @@ impl CustomCancelManager {
                 else {
                     cancel_info.dash_cancel_require_flag
                 };
-                
+
                 let flag_check = if require_flag {
                     VarModule::is_flag(fighter.module_accessor, fighter::status::flag::DASH_CANCEL)
                 }
                 else {
                     cancel_window
                 };
-                
+
                 if condition && flag_check {
                     if dash_cancel_dir.contains(DashCancelDir::FORWARD)
                     && fighter.global_table[CMD_CAT1].get_i32() & *FIGHTER_PAD_CMD_CAT1_FLAG_DASH != 0 {
@@ -726,7 +706,7 @@ impl CustomCancelManager {
                 // Air Dash Cancel
 
                 let airdash_cancel = cancel_info.airdash_cancel;
-                
+
                 let condition =
                 if cancel_info.alt_info.is_some()
                 && {
@@ -764,14 +744,14 @@ impl CustomCancelManager {
                 else {
                     cancel_info.airdash_cancel_require_flag
                 };
-                
+
                 let flag_check = if require_flag {
                     VarModule::is_flag(fighter.module_accessor, fighter::status::flag::DASH_CANCEL)
                 }
                 else {
                     cancel_window
                 };
-                
+
                 if condition && flag_check {
                     VarModule::on_flag(fighter.module_accessor, fighter::status::flag::FORCE_ESCAPE_AIR_SLIDE_IN_STATUS);
                     if airdash_cancel_common(fighter, situation.into()).get_bool() {

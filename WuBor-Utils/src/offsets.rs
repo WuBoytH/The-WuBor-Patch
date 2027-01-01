@@ -28,32 +28,20 @@ pub mod fighter {
 
     pub mod belmont {
         pub static mut ON_INIT_DEATH : usize = 0x11944e0;
-        pub static mut SIMON_ON_DAMAGE : usize = 0x1195890;
-
-        pub mod vtable {
-            pub static mut SIMON_START : usize = 0x5041690;
-        }
     }
 
     pub mod brave {
-        pub static mut HANDLE_PSYCHE_UP_HIT : usize = 0x853ce0;
         pub static mut REMOVE_PSYCHE_UP : usize = 0x853e10;
         /// Removes a Psyche Up check.
         pub static mut PSYCHE_UP_CHECK_PATCH : usize = 0x8542ec;
+        /// Vtable of the FighterManager event (id 0x5c) that sets the HUD SP window's value instantly.
+        pub static mut SP_SET_EVENT_VTABLE : usize = 0x4f84168;
+        /// Vtable of the FighterManager event (id 0x5d) that animates the HUD SP window to a new value.
+        pub static mut SP_CHANGE_EVENT_VTABLE : usize = 0x4f841b8;
     }
 
     pub mod captain {
         pub static mut ON_ATTACK_ORIGINAL : usize = 0x8b8b90;
-
-        pub mod vtable {
-            pub static mut ON_FRAME : usize = 0x4f99688;
-            pub static mut ON_ATTACK : usize = 0x4f99740;
-            pub static mut ON_DAMAGE : usize = 0x4f99840;
-        }
-    }
-
-    pub mod demon {
-        pub static mut SOME_EVENT : usize = 0x934310;
     }
 
     pub mod diddy {
@@ -61,24 +49,16 @@ pub mod fighter {
     }
 
     pub mod dolly {
-        pub static mut PER_FRAME : usize = 0x971490;
         pub static mut CHECK_SUPER_SPECIAL : usize = 0x971250;
-        pub static mut HANDLE_SPECIAL_COMMAND_TURNAROUND : usize = 0x972db0;
         pub static mut ON_ATTACK_INNER : usize = 0x9720a0;
-        pub static mut RESET2 : usize = 0x970e20;
         /// Max Status Terms?
         pub static mut MAX_STATUS_TERMS : usize = 0x4fa7e40;
         /// Some kind of transition check table (bytes at +0x203..=0x205 are patched).
         pub static mut TRANSITION_CHECK_TABLE : usize = 0x4fa7e70;
-
-        pub mod vtable {
-            pub static mut ON_ATTACK : usize = 0x4fa7a28;
-        }
     }
 
     pub mod eflame {
         pub static mut HAS_ESWORD_ENABLE_TRANSITIONS : usize = 0xa0c250;
-        pub static mut HAS_ESWORD_DISABLE_STATUSES : usize = 0xa0c880;
     }
 
     pub mod elight {
@@ -89,11 +69,6 @@ pub mod fighter {
 
     pub mod gamewatch {
         pub static mut CHANGE_STATUS_CALLBACK : usize = 0xa83010;
-    }
-
-    pub mod ganon {
-        pub static mut LINK_EVENT : usize = 0xaa6990;
-        pub static mut STATUS_TRANSITION : usize = 0xaa6800;
     }
 
     pub mod gaogaen {
@@ -118,14 +93,6 @@ pub mod fighter {
         pub static mut SPEED_PATCH_2 : usize = 0x2f7e94;
     }
 
-    pub mod ike {
-        pub static mut ON_ATTACK : usize = 0xaf9350;
-
-        pub mod vtable {
-            pub static mut START : usize = 0x4fc2940;
-        }
-    }
-
     pub mod inkling {
         pub mod vtable {
             pub static mut REVERSE_INK_DETECTION : usize = 0x6b3450;
@@ -135,10 +102,7 @@ pub mod fighter {
     pub mod jack {
         pub static mut CUSTOMIZER : usize = 0xb2f820;
         pub static mut CHECK_DOYLE_SUMMON_DISPATCH : usize = 0xb30954;
-        pub static mut DAMAGE_CALLBACK : usize = 0xb36ee0;
-        pub static mut DAMAGE_CALLBACK_2 : usize = 0xb36ea0;
         pub static mut DAMAGE_CALLBACK_3 : usize = 0x21b3440;
-        pub static mut HANDLE_GUN_DODGE_STALING : usize = 0xb34450;
         pub static mut CALL_SUMMON_DISPATCH : usize = 0x21b35f0;
         pub static mut ON_ATTACK_INNER : usize = 0xb33d30;
         pub static mut ON_GRAB : usize = 0xb33820;
@@ -147,10 +111,6 @@ pub mod fighter {
         /// Disables automatically summoning Arsene.
         pub static mut AUTO_SUMMON_ARSENE_PATCH_1 : usize = 0xb3153c;
         pub static mut AUTO_SUMMON_ARSENE_PATCH_2 : usize = 0xb30dd4;
-
-        pub mod vtable {
-            pub static mut ON_ATTACK : usize = 0x4fc71b8;
-        }
     }
 
     pub mod kirby {
@@ -158,37 +118,14 @@ pub mod fighter {
         pub static mut FRAME_BRANCH_COPY_VTABLE : usize = 0xb97c78;
     }
 
-    pub mod koopa {
-        pub static mut PER_FRAME : usize = 0xbc2290;
-    }
-
     pub mod lucario {
         pub static mut CHECK_AURA : usize = 0xc5c010;
         pub static mut CHECK_AURA_2 : usize = 0xc5be40;
-        pub static mut HANDLE_AURA : usize = 0xc5e550;
-        pub static mut HANDLE_AURA_2 : usize = 0xc5e6f0;
-        pub static mut ON_GRAB : usize = 0xc5d5a0;
         pub static mut SET_EFFECT_SCALE : usize = 0xc5ce40;
     }
 
-    pub mod lucina {
-        pub static mut MARTH_LUCINA_ON_ATTACK : usize = 0xcd9ea0;
-
-        pub mod vtable {
-            pub static mut INIT : usize = 0x4fe7fc0;
-            pub static mut PER_FRAME : usize = 0x4fe8008;
-            pub static mut ON_ATTACK : usize = 0x4fe80c0;
-        }
-    }
-
     pub mod luigi {
-        pub static mut CHANGE_MOTION_CALLBACK : usize = 0xca1510;
         pub static mut LINK_EVENT : usize = 0xca0e70;
-    }
-
-    pub mod mariod {
-        pub static mut INIT : usize = 0xcc8f20;
-        pub static mut ON_STATUS_CHANGE : usize = 0xcc9770;
     }
 
     pub mod ness {
@@ -259,18 +196,12 @@ pub mod fighter {
 
     /// Ryu and Ken share the same fighter code.
     pub mod shotos {
-        pub static mut INIT : usize = 0x10d4570;
         pub static mut WHAT_IS_THIS : usize = 0x646fe0;
         pub static mut WHAT_IS_THIS_2 : usize = 0x6da350;
-        pub static mut MOVE_STRENGTH_AUTOTURN_HANDLER : usize = 0x10d4df0;
         pub static mut HANDLE_LIGHT_NORMALS : usize = 0x10d5a80;
-        pub static mut ON_SITUATION_CHANGE : usize = 0x10d6c10;
         pub static mut ON_HIT : usize = 0x10d6ca0;
         pub static mut ON_HIT_2 : usize = 0x10d7420;
-        pub static mut ON_SEARCH : usize = 0x10d7b80;
-        pub static mut ON_DAMAGE : usize = 0x10d7760;
         pub static mut FRAME : usize = 0x10d5f30;
-        pub static mut STATUS_CHANGE_CALLBACK : usize = 0x10d6a10;
         /// Patches the original final smash cancel check.
         pub static mut FINAL_SMASH_CANCEL_CHECK_PATCH : usize = 0x10d6324;
         /// Allows any status over 0x1de to be final smash cancelable.
@@ -310,10 +241,6 @@ pub mod fighter {
 
     pub mod sonic {
         pub static mut ON_HIT : usize = 0x11d5a00;
-
-        pub mod vtable {
-            pub static mut ON_INIT : usize = 0x5046570;
-        }
     }
 
     pub mod wario {
@@ -332,7 +259,6 @@ pub mod weapon {
     }
 
     pub mod belmont_cross {
-        pub static mut ON_HIT : usize = 0x34f8830;
         pub static mut ON_HIT_THING : usize = 0x33aa1a0;
     }
 
@@ -466,6 +392,13 @@ pub mod system {
 
     pub mod menu {
         pub static mut MAIN_MENU_QUICK : usize = 0x235cf20;
+    }
+
+    pub mod hud {
+        /// Selects a player's fighter-specific HUD part from their ui_chara hash.
+        pub static mut SELECT_FIGHTER_PART : usize = 0x1426fb0;
+        /// The instruction that caps the number in Brave's SP window at 100.
+        pub static mut SP_WINDOW_NUMBER_CAP_PATCH : usize = 0x1406f7c;
     }
 
     pub mod music {

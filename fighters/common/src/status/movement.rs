@@ -1,5 +1,9 @@
 use super::*;
 
+mod wait;
+
+mod ottotto;
+
 mod squat;
 
 mod look_up;
@@ -26,6 +30,10 @@ mod pass;
 mod tread_jump;
 
 pub fn install() {
+    wait::install();
+
+    ottotto::install();
+
     squat::install();
 
     turn::install();
